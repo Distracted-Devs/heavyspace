@@ -28,6 +28,9 @@
 [ext_resource type="Script" path="res://scripts/effects/space_dust_effect.gd" id="26_space_dust"]
 [ext_resource type="Script" path="res://scripts/effects/rumble/thrust_rumble.gd" id="27_thrust_rumble"]
 [ext_resource type="Script" path="res://scripts/effects/rumble/pickup_rumble.gd" id="28_pickup_rumble"]
+[ext_resource type="Script" uid="uid://dltxu08v5ad03" path="res://scripts/effects/audio/pickup_sound.gd" id="29_pickup_sound"]
+[ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="30_sound_pool"]
+[ext_resource type="AudioStream" uid="uid://cloc0kwowbu3" path="res://resources/audio/sfx/collect/collect_02.wav" id="31_collect"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7l7pj"]
 radius = 1.0031625
@@ -210,3 +213,12 @@ engine_meter = NodePath("../EngineMeterComponent")
 [node name="PickupRumble" type="Node" parent="." unique_id=1645358306 node_paths=PackedStringArray("absorb_effect")]
 script = ExtResource("28_pickup_rumble")
 absorb_effect = NodePath("../AbsorbEffect")
+
+[node name="PickupSound" type="Node" parent="." unique_id=1645358307 node_paths=PackedStringArray("absorb_effect", "sound")]
+script = ExtResource("29_pickup_sound")
+absorb_effect = NodePath("../AbsorbEffect")
+sound = NodePath("SoundPool")
+
+[node name="SoundPool" type="Node" parent="PickupSound" unique_id=1645358308]
+script = ExtResource("30_sound_pool")
+stream = ExtResource("31_collect")
