@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dt4mcq3a3cm77"]
+
+[ext_resource type="Script" uid="uid://crsvk1fsb502g" path="res://prototypes/collect_sfx/collect_sfx.gd" id="1"]
+
+[node name="CollectSfx" type="Node" unique_id=755718648]
+script = ExtResource("1")
+volume_db = 5.0
+max_attenuation_db = 2.0
+pitch_scale = 1.0
+pitch_variation_semitones = 2.0
+max_polyphony = 5
+max_queue_length = 1
+min_interval = 0.05
