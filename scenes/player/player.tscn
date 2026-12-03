@@ -21,16 +21,16 @@
 [ext_resource type="Script" uid="uid://gjwy56ruy6qb" path="res://scripts/components/cargo_weight_component.gd" id="19_cargo_weight"]
 [ext_resource type="Script" uid="uid://qfutnymjyv2b" path="res://scripts/components/pass_through_component.gd" id="20_pass_through"]
 [ext_resource type="Script" uid="uid://b26jlpmjsptsf" path="res://scripts/components/missing_fuel_boost_component.gd" id="21_missing_fuel_boost"]
-[ext_resource type="Script" path="res://scripts/components/engine_meter_component.gd" id="22_engine_meter"]
-[ext_resource type="Script" path="res://scripts/effects/bank_effect.gd" id="23_bank"]
-[ext_resource type="Script" path="res://scripts/effects/camera_follow_effect.gd" id="24_camera_follow"]
-[ext_resource type="Script" path="res://scripts/effects/speed_lines_effect.gd" id="25_speed_lines"]
-[ext_resource type="Script" path="res://scripts/effects/space_dust_effect.gd" id="26_space_dust"]
-[ext_resource type="Script" path="res://scripts/effects/rumble/thrust_rumble.gd" id="27_thrust_rumble"]
-[ext_resource type="Script" path="res://scripts/effects/rumble/pickup_rumble.gd" id="28_pickup_rumble"]
+[ext_resource type="Script" uid="uid://l78o6qa1mii1" path="res://scripts/components/engine_meter_component.gd" id="22_engine_meter"]
+[ext_resource type="Script" uid="uid://f0oj3tdp3r5y" path="res://scripts/effects/bank_effect.gd" id="23_bank"]
+[ext_resource type="Script" uid="uid://7g42d8l37lrw" path="res://scripts/effects/camera_follow_effect.gd" id="24_camera_follow"]
+[ext_resource type="Script" uid="uid://dvi7exuhc505n" path="res://scripts/effects/speed_lines_effect.gd" id="25_speed_lines"]
+[ext_resource type="Script" uid="uid://do3qqeoxdmowq" path="res://scripts/effects/space_dust_effect.gd" id="26_space_dust"]
+[ext_resource type="Script" uid="uid://bcwk16nu1dth6" path="res://scripts/effects/rumble/thrust_rumble.gd" id="27_thrust_rumble"]
+[ext_resource type="Script" uid="uid://dfgcd2f4mamxk" path="res://scripts/effects/rumble/pickup_rumble.gd" id="28_pickup_rumble"]
 [ext_resource type="Script" uid="uid://dltxu08v5ad03" path="res://scripts/effects/audio/pickup_sound.gd" id="29_pickup_sound"]
 [ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="30_sound_pool"]
-[ext_resource type="AudioStream" uid="uid://cloc0kwowbu3" path="res://resources/audio/sfx/collect/collect_02.wav" id="31_collect"]
+[ext_resource type="AudioStream" uid="uid://kj6d5e6cfcn1" path="res://resources/audio/sfx/collect/collect_01.wav" id="31_tffgl"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7l7pj"]
 radius = 1.0031625
@@ -221,4 +221,5 @@ sound = NodePath("SoundPool")
 
 [node name="SoundPool" type="Node" parent="PickupSound" unique_id=1645358308]
 script = ExtResource("30_sound_pool")
-stream = ExtResource("31_collect")
+stream = ExtResource("31_tffgl")
+volume_db = 4.0
