@@ -223,3 +223,4 @@ sound = NodePath("SoundPool")
 script = ExtResource("30_sound_pool")
 stream = ExtResource("31_tffgl")
 volume_db = 4.0
+max_polyphony = 4
