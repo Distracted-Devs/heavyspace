@@ -49,6 +49,7 @@ to keep, the tuned values the user liked, and what was tried and dropped.
   - The on-screen readout was for tuning only.
 
 ## Decision
+- 2026-12-04: done. The prototype was deleted.
 - 2026-12-03: accepted, moving to the rewrite.
 
 ## Contracts
