@@ -31,7 +31,7 @@
 [ext_resource type="Script" uid="uid://dltxu08v5ad03" path="res://scripts/effects/audio/pickup_sound.gd" id="29_pickup_sound"]
 [ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="30_sound_pool"]
 [ext_resource type="AudioStream" uid="uid://kj6d5e6cfcn1" path="res://resources/audio/sfx/collect/collect_01.wav" id="31_tffgl"]
-[ext_resource type="Script" path="res://scripts/effects/audio/engine_sound.gd" id="32_engine_sound"]
+[ext_resource type="Script" uid="uid://srdwj47xvgkm" path="res://scripts/effects/audio/engine_sound.gd" id="32_engine_sound"]
 [ext_resource type="AudioStream" uid="uid://bcrnnqpmh846n" path="res://resources/audio/sfx/engine/engine_01.wav" id="33_engine_wav"]
 [ext_resource type="Script" uid="uid://qxlh1c8wtf4h" path="res://scripts/effects/audio/boost_sound.gd" id="34_boost_sound"]
 [ext_resource type="Script" uid="uid://6skvhitnfdy6" path="res://scripts/audio/loop_player.gd" id="35_loop_player"]
@@ -180,6 +180,8 @@ particles = NodePath("../Mesh/ThrustFX")
 script = ExtResource("32_engine_sound")
 particles = NodePath("../Mesh/ThrustFX")
 sound = NodePath("SoundPool")
+idle_volume_db = 1.0
+full_volume_db = 8.0
 
 [node name="SoundPool" type="Node" parent="EngineSound" unique_id=1645358310]
 script = ExtResource("30_sound_pool")
@@ -250,5 +252,5 @@ sound = NodePath("SoundPool")
 [node name="SoundPool" type="Node" parent="PickupSound" unique_id=1645358308]
 script = ExtResource("30_sound_pool")
 stream = ExtResource("31_tffgl")
-volume_db = 4.0
+volume_db = 6.0
 max_polyphony = 4
