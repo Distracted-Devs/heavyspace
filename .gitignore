@@ -7,3 +7,6 @@
 
 # Claude harness state (current feature and phase)
 .claude/state/
+
+# Export output
+/build/

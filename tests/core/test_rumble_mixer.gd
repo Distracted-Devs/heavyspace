@@ -1,7 +1,24 @@
 extends GutTest
 
+
+class RecordingOutput:
+	extends RumbleOutput
+
+	var vibrations: Array[Vector3] = []
+	var stops := 0
+
+
+	func vibrate(weak: float, strong: float, duration: float) -> void:
+		vibrations.append(Vector3(weak, strong, duration))
+
+
+	func stop() -> void:
+		stops += 1
+
+
 var _was_enabled: bool
 var _settings: GameSettings
+var _output: RecordingOutput
 var _rumble: RumbleMixer
 
 
@@ -12,8 +29,10 @@ func before_each() -> void:
 	_settings.path = "user://test_rumble_settings.cfg"
 	_settings.load_on_ready = false
 	add_child_autofree(_settings)
+	_output = RecordingOutput.new()
 	_rumble = RumbleMixer.new()
 	_rumble.settings = _settings
+	_rumble.output = _output
 	_rumble.set_process(false)
 	add_child_autofree(_rumble)
 
@@ -79,6 +98,44 @@ func test_sends_nothing_when_vibration_is_off() -> void:
 	_rumble.send()
 	assert_eq(_rumble.sent_weak, 0.0)
 	assert_eq(_rumble.sent_strong, 0.0)
+
+
+func test_sending_passes_the_mix_and_command_time_to_the_output() -> void:
+	_rumble.hold(&"thrust", 0.3, 0.6)
+	_rumble.send()
+	assert_eq(_output.vibrations.size(), 1)
+	var sent := _output.vibrations[0]
+	assert_almost_eq(sent.x, 0.3, 1e-6)
+	assert_almost_eq(sent.y, 0.6, 1e-6)
+	assert_almost_eq(sent.z, _rumble.command_time, 1e-6)
+	assert_eq(_output.stops, 0)
+
+
+func test_a_silent_mix_stops_the_output() -> void:
+	_rumble.send()
+	assert_eq(_output.vibrations.size(), 0)
+	assert_eq(_output.stops, 1)
+
+
+func test_vibration_off_stops_the_output() -> void:
+	_settings.vibration = false
+	_rumble.hold(&"thrust", 0.3, 0.6)
+	_rumble.send()
+	assert_eq(_output.vibrations.size(), 0)
+	assert_eq(_output.stops, 1)
+
+
+func test_leaving_the_tree_stops_the_output() -> void:
+	remove_child(_rumble)
+	assert_eq(_output.stops, 1)
+	add_child(_rumble)
+
+
+func test_an_unset_output_is_chosen_for_the_platform() -> void:
+	var mixer := RumbleMixer.new()
+	mixer.set_process(false)
+	add_child_autofree(mixer)
+	assert_not_null(mixer.output)
 
 
 func test_bad_pulses_are_reported_and_ignored() -> void:

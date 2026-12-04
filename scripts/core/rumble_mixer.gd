@@ -14,6 +14,8 @@ extends Node
 		command_time = value
 
 var settings: GameSettings
+## Set before the mixer enters the tree to drive the pads some other way.
+var output: RumbleOutput
 var sent_weak := 0.0
 var sent_strong := 0.0
 
@@ -31,6 +33,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if settings == null:
 		settings = get_node_or_null(^"/root/Settings") as GameSettings
+	if output == null:
+		output = RumbleOutput.for_platform()
 	_last_usec = Time.get_ticks_usec()
 
 
@@ -107,8 +111,7 @@ func send() -> void:
 	if mix == Vector2.ZERO:
 		_stop_pads()
 		return
-	for device in Input.get_connected_joypads():
-		Input.start_joy_vibration(device, mix.x, mix.y, command_time)
+	output.vibrate(mix.x, mix.y, command_time)
 
 
 func _mix() -> Vector2:
@@ -137,8 +140,8 @@ func _motors_valid(weak_level: float, strong_level: float) -> bool:
 
 
 func _stop_pads() -> void:
-	for device in Input.get_connected_joypads():
-		Input.stop_joy_vibration(device)
+	if output != null:
+		output.stop()
 
 
 func _forget(slot: int) -> void:

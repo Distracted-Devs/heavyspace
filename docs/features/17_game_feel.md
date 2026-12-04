@@ -285,6 +285,29 @@ to go ahead with every step, being told of each new or changed contract.
   mix is 0. With `settings.vibration` off it sends nothing and stops the
   pads, and `sent_weak` and `sent_strong` (the last levels sent) are 0.
   On leaving the tree it stops every pad.
+- It talks to the pads only through `output: RumbleOutput`, which is
+  `RumbleOutput.for_platform()` unless set before it enters the tree.
+  Sending the mix calls `output.vibrate(weak, strong, command_time)`, and
+  stopping calls `output.stop()`. The mix, pulses, holds and the
+  vibration setting work the same on every platform.
+
+### RumbleOutput (`scripts/core/rumble_output.gd`)
+- Drives the motors of every connected pad. `vibrate(weak, strong,
+  duration)` runs both motors for `duration` seconds unless a later call
+  replaces it; `stop()` stops them. The base class drives nothing.
+- `for_platform()` is a `WebRumbleOutput` on the web, otherwise a
+  `PadRumbleOutput`. It's chosen once, when the mixer starts.
+
+### PadRumbleOutput (`scripts/core/pad_rumble_output.gd`)
+- Rumbles every connected pad through Godot's `Input`, which works on
+  desktop platforms.
+
+### WebRumbleOutput (`scripts/core/web_rumble_output.gd`)
+- Godot's web runtime doesn't implement joypad vibration, so this plays
+  the browser's `dual-rumble` effect on each pad's `vibrationActuator`,
+  for `duration` in milliseconds, and `stop()` resets the actuator.
+- A browser or pad without a vibration actuator is skipped silently, with
+  no errors. Off the web it does nothing.
 
 ### EngineMeterComponent (`scripts/components/engine_meter_component.gd`)
 - On the player; the engine's signals every effect reads. Exports
