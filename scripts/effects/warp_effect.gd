@@ -1,6 +1,7 @@
 class_name WarpEffect
 extends Node
 
+signal started(inward: bool)
 signal finished
 
 const EXPO_FLOOR := 1.0 / 1024.0
@@ -116,6 +117,7 @@ func _start(backwards: bool) -> bool:
 	_start_position_z = mesh.position.z
 	playing = true
 	playing_in = backwards
+	started.emit(backwards)
 	return true
 
 

@@ -233,3 +233,22 @@ func test_intensity_falls_over_a_warp_in() -> void:
 	assert_almost_eq(_effect.intensity(), 0.75, 1e-4)
 	_effect.advance(_effect.warp_duration)
 	assert_eq(_effect.intensity(), 0.0)
+
+
+func test_play_announces_a_warp_out_once() -> void:
+	_effect.play()
+	assert_signal_emit_count(_effect, "started", 1)
+	assert_signal_emitted_with_parameters(_effect, "started", [false])
+
+
+func test_play_in_announces_a_warp_in_once() -> void:
+	_effect.play_in()
+	assert_signal_emit_count(_effect, "started", 1)
+	assert_signal_emitted_with_parameters(_effect, "started", [true])
+
+
+func test_a_refused_start_is_not_announced() -> void:
+	_effect.play()
+	_effect.play_in()
+	assert_push_error("the warp must not already play")
+	assert_signal_emit_count(_effect, "started", 1)

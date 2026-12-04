@@ -353,6 +353,10 @@ AI generated placeholder: it MUST be reworked in Phase 5 (see the
   so a run can't warp out before it has finished warping in.
 - Pickups still in flight arrive after banking, so they don't count, and
   the effect's per-frame scale overrides `GrowthComponent`.
+- Changed 2026-12-04 (see [warp sfx](23_warp_sfx.md)): `started(inward:
+  bool)` is emitted once by each `play()` (false) and `play_in()` (true)
+  that starts, after `playing` and `playing_in` are set. A refused start
+  doesn't emit it.
 
 ### Menu input (`project.godot`)
 - `ui_accept` is exactly Enter and joypad A (any device), agreed. Space
