@@ -2,6 +2,7 @@ class_name PauseMenu
 extends CanvasLayer
 
 signal quit_requested
+signal went_back
 
 @export_group("Components")
 @export var pause_controller: PauseController
@@ -21,6 +22,8 @@ signal quit_requested
 @export_file("*.tscn") var title_scene := "res://scenes/title/title_screen.tscn"
 
 var devices: DeviceTracker
+
+var _closing_by_button := false
 
 
 func _init() -> void:
@@ -52,10 +55,10 @@ func _ready() -> void:
 	):
 		return
 	pause_controller.paused_changed.connect(_on_paused_changed)
-	resume_button.pressed.connect(pause_controller.set_paused.bind(false))
-	restart_button.pressed.connect(pause_controller.restart)
+	resume_button.pressed.connect(_resume)
+	restart_button.pressed.connect(_restart)
 	options_button.pressed.connect(show_options)
-	options_back_button.pressed.connect(show_controls)
+	options_back_button.pressed.connect(_back_to_controls)
 	quit_button.pressed.connect(_on_quit)
 	show_controls()
 
@@ -71,8 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		options_panel.visible
 		and (pad_b or event.is_action_pressed(&"ui_cancel"))
 	):
-		show_controls()
-		options_button.grab_focus()
+		_back_to_controls()
 		get_viewport().set_input_as_handled()
 	elif pad_b:
 		pause_controller.set_paused(false)
@@ -92,7 +94,26 @@ func show_controls() -> void:
 	_check_one_panel()
 
 
+func _back_to_controls() -> void:
+	went_back.emit()
+	show_controls()
+	options_button.grab_focus()
+
+
+func _resume() -> void:
+	_closing_by_button = true
+	pause_controller.set_paused(false)
+
+
+func _restart() -> void:
+	_closing_by_button = true
+	pause_controller.restart()
+
+
 func _on_paused_changed(paused: bool) -> void:
+	if not paused and visible and not _closing_by_button:
+		went_back.emit()
+	_closing_by_button = false
 	visible = paused
 	if paused:
 		show_controls()
@@ -122,6 +143,7 @@ func _on_quit() -> void:
 	quit_requested.emit()
 	if not quit_on_request:
 		return
+	_closing_by_button = true
 	pause_controller.set_paused(false)
 	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file(title_scene)

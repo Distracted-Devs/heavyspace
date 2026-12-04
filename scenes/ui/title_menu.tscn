@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://bgei2k013omi7" path="res://resources/ui/holo_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://blsa7ah0v8xq1" path="res://resources/ui/title_logo.png" id="3_logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_list.tscn" id="4_options"]
+[ext_resource type="Script" path="res://scripts/ui/menu_sound.gd" id="5_menu_sound"]
 
 [node name="TitleMenu" type="CanvasLayer" node_paths=PackedStringArray("main_page", "options_page", "start_button", "options_button", "exit_button", "options_list", "back_button")]
 layer = 40
@@ -89,3 +90,10 @@ custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 theme_type_variation = &"HoloButton"
 text = "BACK"
+
+[node name="MenuSound" type="Node" parent="." node_paths=PackedStringArray("menu", "back_buttons")]
+script = ExtResource("5_menu_sound")
+menu = NodePath("..")
+back_buttons = [NodePath("../Root/Side/Centre/Column/Options/Back")]
+
+[connection signal="went_back" from="." to="MenuSound" method="went_back"]

@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://resources/ui/holo_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/controls_view.gd" id="3_view"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_list.tscn" id="4_options"]
+[ext_resource type="Script" path="res://scripts/ui/menu_sound.gd" id="5_menu_sound"]
 
 [node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("header", "view", "resume_button", "restart_button", "options_button", "quit_button", "controls_panel", "options_panel", "options_list", "options_back_button")]
 layer = 20
@@ -119,3 +120,10 @@ custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 theme_type_variation = &"HoloButton"
 text = "QUIT"
+
+[node name="MenuSound" type="Node" parent="." node_paths=PackedStringArray("menu", "back_buttons")]
+script = ExtResource("5_menu_sound")
+menu = NodePath("..")
+back_buttons = [NodePath("../Centre/Column/OptionsPanel/Rows/Back")]
+
+[connection signal="went_back" from="." to="MenuSound" method="went_back"]

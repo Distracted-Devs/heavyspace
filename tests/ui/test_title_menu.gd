@@ -50,3 +50,28 @@ func test_the_options_page_holds_the_options() -> void:
 	assert_true(_menu.options_page.is_ancestor_of(_menu.options_list))
 	_menu.options_list.show_fps_button.pressed.emit()
 	assert_true(_settings.show_fps)
+
+
+func _cancel() -> void:
+	var event := InputEventAction.new()
+	event.action = &"ui_cancel"
+	event.pressed = true
+	_menu._unhandled_input(event)
+
+
+func test_back_from_options_goes_back_once() -> void:
+	_menu.options_button.pressed.emit()
+	_menu.back_button.pressed.emit()
+	assert_signal_emit_count(_menu, "went_back", 1)
+
+
+func test_cancel_from_options_goes_back_once() -> void:
+	_menu.options_button.pressed.emit()
+	_cancel()
+	assert_signal_emit_count(_menu, "went_back", 1)
+
+
+func test_the_main_page_does_not_go_back() -> void:
+	_menu.show_main()
+	_cancel()
+	assert_signal_not_emitted(_menu, "went_back")

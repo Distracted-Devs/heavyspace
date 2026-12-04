@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/ui_sounds.gd" id="1_sounds"]
+[ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="2_pool"]
+[ext_resource type="AudioStream" uid="uid://dbn1djd8aof5p" path="res://resources/audio/sfx/menu/menu_move/menu_move_01.wav" id="3_move"]
+[ext_resource type="AudioStream" uid="uid://c35d3rlcd5qnu" path="res://resources/audio/sfx/menu/menu_select/menu_select_01.wav" id="4_select"]
+[ext_resource type="AudioStream" uid="uid://bmd6cywcfm5ug" path="res://resources/audio/sfx/menu/menu_go_back/menu_go_back_01.wav" id="5_back"]
+
+[node name="UiSounds" type="Node" node_paths=PackedStringArray("move_sound", "select_sound", "back_sound")]
+script = ExtResource("1_sounds")
+move_sound = NodePath("Move")
+select_sound = NodePath("Select")
+back_sound = NodePath("Back")
+
+[node name="Move" type="Node" parent="."]
+script = ExtResource("2_pool")
+stream = ExtResource("3_move")
+volume_db = 0.0
+max_attenuation_db = 0.0
+pitch_variation_semitones = 0.5
+
+[node name="Select" type="Node" parent="."]
+script = ExtResource("2_pool")
+stream = ExtResource("4_select")
+volume_db = 0.0
+max_attenuation_db = 0.0
+pitch_variation_semitones = 0.0
+
+[node name="Back" type="Node" parent="."]
+script = ExtResource("2_pool")
+stream = ExtResource("5_back")
+volume_db = 0.0
+max_attenuation_db = 0.0
+pitch_variation_semitones = 0.0

@@ -463,6 +463,10 @@ device tracking, and ring jitter is a general `Tier` rule.
   `quit_requested`, then quits unless `quit_on_request` (exported, on) is
   off. Pad B, while it's shown, resumes and is marked handled.
 - `devices` defaults to `InputDevice` and is passed to its view.
+- `went_back` (added by [menu sfx](22_menu_sfx.md)) is emitted once, before
+  focus moves, when the options panel goes back to the controls (BACK, pad B
+  or `ui_cancel`) and when it closes by an unpause it didn't cause (pad B, the
+  pause action). RESUME, RESTART and QUIT don't emit it.
 
 ### ButtonPromptIcon (`scripts/ui/button_prompt_icon.gd`)
 - A Node that keeps a `button`'s icon on the first icon of `actions` for

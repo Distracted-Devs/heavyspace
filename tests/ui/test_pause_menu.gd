@@ -166,3 +166,59 @@ func test_the_level_uses_the_pause_menu() -> void:
 	assert_not_null(menu)
 	assert_eq(menu.pause_controller, level.get_node("PauseController"))
 	assert_false(level.has_node("PauseOverlay"))
+
+
+func _press_pause() -> void:
+	var event := InputEventAction.new()
+	event.action = &"pause"
+	event.pressed = true
+	_pause._unhandled_input(event)
+
+
+func test_back_from_options_goes_back_once() -> void:
+	watch_signals(_menu)
+	_pause.set_paused(true)
+	_menu.options_button.pressed.emit()
+	_menu.options_back_button.pressed.emit()
+	assert_signal_emit_count(_menu, "went_back", 1)
+	assert_true(_menu.controls_panel.visible)
+
+
+func test_pad_b_from_options_goes_back_once() -> void:
+	watch_signals(_menu)
+	_pause.set_paused(true)
+	_menu.options_button.pressed.emit()
+	_press_b()
+	assert_signal_emit_count(_menu, "went_back", 1)
+	assert_true(get_tree().paused)
+
+
+func test_pad_b_unpausing_goes_back_once() -> void:
+	watch_signals(_menu)
+	_pause.set_paused(true)
+	_press_b()
+	assert_signal_emit_count(_menu, "went_back", 1)
+	assert_false(get_tree().paused)
+
+
+func test_the_pause_action_unpausing_goes_back_once() -> void:
+	watch_signals(_menu)
+	_pause.set_paused(true)
+	_press_pause()
+	assert_signal_emit_count(_menu, "went_back", 1)
+
+
+func test_opening_and_resuming_do_not_go_back() -> void:
+	watch_signals(_menu)
+	_pause.set_paused(true)
+	_menu.resume_button.pressed.emit()
+	assert_signal_not_emitted(_menu, "went_back")
+
+
+func test_restart_and_quit_do_not_go_back() -> void:
+	watch_signals(_menu)
+	_pause.set_paused(true)
+	_menu.restart_button.pressed.emit()
+	_pause.set_paused(true)
+	_menu.quit_button.pressed.emit()
+	assert_signal_not_emitted(_menu, "went_back")

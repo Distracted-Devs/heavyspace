@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/ui/shop_guide.gd" id="8_guide"]
 [ext_resource type="Script" path="res://scripts/effects/bounce_effect.gd" id="9_bounce"]
 [ext_resource type="Script" path="res://scripts/effects/pulse_effect.gd" id="10_pulse"]
+[ext_resource type="Script" path="res://scripts/ui/menu_sound.gd" id="11_menu_sound"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 14.0
@@ -237,3 +238,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="MenuSound" type="Node" parent="." node_paths=PackedStringArray("menu")]
+script = ExtResource("11_menu_sound")
+menu = NodePath("..")

@@ -669,6 +669,9 @@ to go ahead with every step, being told of each new or changed contract.
 ### TitleMenu (changed)
 - Its options page holds an `OptionsList` (`options_list`) and BACK; the
   option buttons and test pulse move to the list. The rest is unchanged.
+- `went_back` (added by [menu sfx](22_menu_sfx.md)) is emitted once, before
+  focus moves, when the options page goes back to the main page (BACK or
+  `ui_cancel`), and never from the main page.
 
 ### PauseMenu (changed, see [pre-juice polish](16_pre_juice_polish.md))
 - An OPTIONS button swaps the controls panel for an options panel (an

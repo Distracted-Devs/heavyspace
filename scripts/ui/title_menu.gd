@@ -3,6 +3,7 @@ extends CanvasLayer
 
 signal start_pressed
 signal exit_pressed
+signal went_back
 
 @export_group("Components")
 @export var main_page: Control
@@ -31,6 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func show_main() -> void:
 	var from_options := options_page.visible
+	if from_options:
+		went_back.emit()
 	options_page.visible = false
 	main_page.visible = true
 	if from_options:
