@@ -33,6 +33,9 @@
 [ext_resource type="AudioStream" uid="uid://kj6d5e6cfcn1" path="res://resources/audio/sfx/collect/collect_01.wav" id="31_tffgl"]
 [ext_resource type="Script" path="res://scripts/effects/audio/engine_sound.gd" id="32_engine_sound"]
 [ext_resource type="AudioStream" uid="uid://bcrnnqpmh846n" path="res://resources/audio/sfx/engine/engine_01.wav" id="33_engine_wav"]
+[ext_resource type="Script" uid="uid://qxlh1c8wtf4h" path="res://scripts/effects/audio/boost_sound.gd" id="34_boost_sound"]
+[ext_resource type="Script" uid="uid://6skvhitnfdy6" path="res://scripts/audio/loop_player.gd" id="35_loop_player"]
+[ext_resource type="AudioStream" uid="uid://bufyuj5v2oa6f" path="res://resources/audio/sfx/boost/boost_01.wav" id="36_boost_wav"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7l7pj"]
 radius = 1.0031625
@@ -184,6 +187,17 @@ stream = ExtResource("33_engine_wav")
 max_attenuation_db = 3.0
 pitch_variation_semitones = 0.5
 max_polyphony = 1
+
+[node name="BoostSound" type="Node" parent="." unique_id=1645358311 node_paths=PackedStringArray("flight_input", "fuel", "loop")]
+script = ExtResource("34_boost_sound")
+flight_input = NodePath("../PlayerInputComponent")
+fuel = NodePath("../FuelComponent")
+loop = NodePath("LoopPlayer")
+
+[node name="LoopPlayer" type="Node" parent="BoostSound" unique_id=1645358312]
+script = ExtResource("35_loop_player")
+stream = ExtResource("36_boost_wav")
+bus = &"Boost"
 
 [node name="MissingFuelBoostComponent" type="Node" parent="." unique_id=949296949 node_paths=PackedStringArray("thruster", "fuel")]
 script = ExtResource("21_missing_fuel_boost")
