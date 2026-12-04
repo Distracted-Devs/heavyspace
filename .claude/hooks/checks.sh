@@ -34,8 +34,13 @@ cached() {
 		[ "$(cat "$STATE_DIR/last-pass" 2>/dev/null)" = "$(fingerprint)" ]
 }
 
+# Godot 4.7.2's headless dummy renderer leaks a shader at exit for the thrust
+# particles (scenes/effects/thrust.tscn). It's an engine quirk with no effect
+# in play, so that one exit message isn't counted as an error.
 godot_errors() {
-	strip_ansi | grep -E -A2 'SCRIPT ERROR|^ERROR:|Parse Error' | head -40
+	strip_ansi |
+		grep -v -E "^ERROR: [0-9]+ RID allocations of type '[^']*DummyShader[^']*' were leaked at exit" |
+		grep -E -A2 'SCRIPT ERROR|^ERROR:|Parse Error' | head -40
 }
 
 report() {

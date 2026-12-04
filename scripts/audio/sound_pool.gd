@@ -32,6 +32,12 @@ const MIX_MARGIN := 0.02
 			return
 		pitch_variation_semitones = value
 
+@export_range(0.1, 4.0, 0.01, "or_greater") var pitch_scale := 1.0:
+	set(value):
+		if not Contract.require(value > 0.0, "pitch_scale must be positive"):
+			return
+		pitch_scale = value
+
 @export_group("Rate")
 @export_range(1, 32) var max_polyphony := 5:
 	set(value):
@@ -95,7 +101,7 @@ func play() -> bool:
 	)
 	voice.stream = stream
 	voice.volume_db = volume_db - randf() * max_attenuation_db
-	voice.pitch_scale = pow(2.0, semitones / 12.0)
+	voice.pitch_scale = pitch_scale * pow(2.0, semitones / 12.0)
 	voice.play()
 	_remaining[index] = stream.get_length() / voice.pitch_scale
 	_since_last_start = 0.0

@@ -31,6 +31,8 @@
 [ext_resource type="Script" uid="uid://dltxu08v5ad03" path="res://scripts/effects/audio/pickup_sound.gd" id="29_pickup_sound"]
 [ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="30_sound_pool"]
 [ext_resource type="AudioStream" uid="uid://kj6d5e6cfcn1" path="res://resources/audio/sfx/collect/collect_01.wav" id="31_tffgl"]
+[ext_resource type="Script" path="res://scripts/effects/audio/engine_sound.gd" id="32_engine_sound"]
+[ext_resource type="AudioStream" uid="uid://bcrnnqpmh846n" path="res://resources/audio/sfx/engine/engine_01.wav" id="33_engine_wav"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7l7pj"]
 radius = 1.0031625
@@ -170,6 +172,18 @@ pickup = NodePath("../PickupComponent")
 script = ExtResource("17_thrust_effect")
 engine_meter = NodePath("../EngineMeterComponent")
 particles = NodePath("../Mesh/ThrustFX")
+
+[node name="EngineSound" type="Node" parent="." unique_id=1645358309 node_paths=PackedStringArray("particles", "sound")]
+script = ExtResource("32_engine_sound")
+particles = NodePath("../Mesh/ThrustFX")
+sound = NodePath("SoundPool")
+
+[node name="SoundPool" type="Node" parent="EngineSound" unique_id=1645358310]
+script = ExtResource("30_sound_pool")
+stream = ExtResource("33_engine_wav")
+max_attenuation_db = 3.0
+pitch_variation_semitones = 0.5
+max_polyphony = 1
 
 [node name="MissingFuelBoostComponent" type="Node" parent="." unique_id=949296949 node_paths=PackedStringArray("thruster", "fuel")]
 script = ExtResource("21_missing_fuel_boost")

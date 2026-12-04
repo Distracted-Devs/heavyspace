@@ -98,6 +98,39 @@ func test_level_and_pitch_stay_in_range() -> void:
 		assert_between(voice.pitch_scale, 1.0 / highest, highest)
 
 
+func test_pitch_varies_around_the_base_pitch() -> void:
+	_pool.max_polyphony = 32
+	_pool.min_interval = 0.0
+	_pool.pitch_scale = 1.7
+	var highest := pow(2.0, _pool.pitch_variation_semitones / 12.0)
+	for i in 32:
+		_pool.play()
+	for voice in _pool.voices:
+		assert_between(
+			voice.pitch_scale,
+			_pool.pitch_scale / highest,
+			_pool.pitch_scale * highest,
+		)
+
+
+func test_a_higher_base_pitch_frees_the_voice_sooner() -> void:
+	_pool.pitch_scale = 2.0
+	_pool.play()
+	var duration := LENGTH / _pool.voices[0].pitch_scale
+	assert_lt(duration, LENGTH)
+	_pool.advance(duration * 0.99)
+	assert_eq(_pool.playing_count(), 1)
+	_pool.advance(duration * 0.02)
+	assert_eq(_pool.playing_count(), 0)
+
+
+func test_a_non_positive_base_pitch_is_reported_and_ignored() -> void:
+	var pitch := _pool.pitch_scale
+	_pool.pitch_scale = 0.0
+	assert_push_error("pitch_scale must be positive")
+	assert_eq(_pool.pitch_scale, pitch)
+
+
 func test_it_plays_on_its_bus() -> void:
 	_pool.play()
 	assert_eq(_pool.voices[0].bus, _pool.bus)

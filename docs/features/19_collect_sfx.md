@@ -75,9 +75,12 @@ for its sound's length at its pitch.
 - Exports `stream`, `bus` (`&"SFX"`), `volume_db` (+5),
   `max_attenuation_db` (2), `pitch_variation_semitones` (2),
   `max_polyphony` (5) and `min_interval` (0.05 s).
+- `pitch_scale` (1.0, set by code; added by `20_engine_sfx.md`) is the base
+  pitch. It must be positive.
 - `play() -> bool` starts the stream on a free voice at a random level in
-  `[volume_db − max_attenuation_db, volume_db]` and a random pitch within
-  ± `pitch_variation_semitones`, and returns `true`.
+  `[volume_db − max_attenuation_db, volume_db]` and a random pitch of
+  `pitch_scale` shifted within ± `pitch_variation_semitones`, and returns
+  `true`.
 - It returns `false` and plays nothing when less than `min_interval` has
   passed since the last start, or when all `max_polyphony` voices are busy.
 - Pre-conditions: `play()` requires a `stream`. `bus` must exist in the
