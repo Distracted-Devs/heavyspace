@@ -43,6 +43,21 @@
 
 [node name="Player" parent="." unique_id=976860773 instance=ExtResource("1_player")]
 
+[node name="ThrustEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
+warp_effect = NodePath("../../WarpEffect")
+
+[node name="CameraFollowEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
+warp_effect = NodePath("../../WarpEffect")
+
+[node name="SpeedLinesEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
+warp_effect = NodePath("../../WarpEffect")
+
+[node name="PickupComponent" parent="Player" node_paths=PackedStringArray("pool")]
+pool = NodePath("../../LiveBodyPool")
+
+[node name="PassThroughComponent" parent="Player" node_paths=PackedStringArray("pool")]
+pool = NodePath("../../LiveBodyPool")
+
 [node name="Clock" type="Node" parent="." unique_id=2030729022]
 script = ExtResource("2_clock")
 running = false
@@ -215,5 +230,3 @@ lose_controller = NodePath("../LoseController")
 [node name="ShopJuice" type="Node" parent="." unique_id=1530000023 node_paths=PackedStringArray("shop")]
 script = ExtResource("47_shop_juice")
 shop = NodePath("../ShopOverlay")
-
-[connection signal="went_back" from="PauseMenu" to="PauseMenu/MenuSound" method="went_back"]
