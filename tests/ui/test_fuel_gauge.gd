@@ -50,6 +50,36 @@ func test_warns_below_the_low_fuel_fraction() -> void:
 	assert_between(shown.a, 0.5, 1.0)
 
 
+func test_scanlines_take_the_bar_colour_when_not_warning() -> void:
+	_gauge.refresh(0.0)
+	assert_eq(Color(_gauge.scanline_tint(), 1.0), Color(_gauge.colour, 1.0))
+
+
+func test_scanlines_turn_the_low_colour_while_warning() -> void:
+	_fuel.draw(3.9)
+	_gauge.refresh(0.0)
+	var tint := Color(_gauge.scanline_tint(), 1.0)
+	assert_eq(tint, Color(_gauge.low_colour, 1.0))
+
+
+func test_scanlines_recover_their_colour_and_keep_their_opacity() -> void:
+	var opacity := _gauge.scanline_tint().a
+	_fuel.draw(3.9)
+	_gauge.refresh(0.0)
+	_fuel._physics_process(0.0)
+	_fuel._physics_process(_fuel.refill_time)
+	_gauge.refresh(0.0)
+	assert_false(_gauge.warning)
+	assert_eq(Color(_gauge.scanline_tint(), 1.0), Color(_gauge.colour, 1.0))
+	assert_almost_eq(_gauge.scanline_tint().a, opacity, 1.0e-6)
+
+
+func test_missing_scanlines_are_reported() -> void:
+	_gauge.scanlines = null
+	_gauge.refresh(0.0)
+	assert_push_error("[Contract] Pre-condition broken: scanlines must be set")
+
+
 func test_warning_flashes_over_time() -> void:
 	_fuel.draw(3.9)
 	var alphas: Array[float] = []

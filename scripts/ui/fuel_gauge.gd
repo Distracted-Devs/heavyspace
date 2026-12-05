@@ -13,6 +13,7 @@ const TITLE := "BOOST"
 @export var panel: PanelContainer
 @export var title: Label
 @export var bar: Control
+@export var scanlines: ColorRect
 
 @export_group("Layout")
 @export_range(0.05, 0.5) var bar_width_ratio := 0.16
@@ -65,6 +66,8 @@ func _process(delta: float) -> void:
 func refresh(delta: float) -> void:
 	if not Contract.require(fuel != null, "fuel must be set"):
 		return
+	if not Contract.require(scanlines != null, "scanlines must be set"):
+		return
 	_flash_time += delta
 	fraction = clampf(fuel.fuel / fuel.tank_size, 0.0, 1.0)
 	warning = fraction < low_fuel_fraction
@@ -73,6 +76,7 @@ func refresh(delta: float) -> void:
 		"font_color",
 		shown if warning else Color(shown, 0.8),
 	)
+	_tint_scanlines()
 	bar.queue_redraw()
 	Contract.invariant(
 		fraction >= 0.0 and fraction <= 1.0,
@@ -85,6 +89,17 @@ func bar_colour() -> Color:
 		return colour
 	var flash := absf(sin(_flash_time * TAU * flash_hz))
 	return Color(low_colour, 0.5 + 0.5 * flash)
+
+
+func scanline_tint() -> Color:
+	var material := scanlines.material as ShaderMaterial
+	return material.get_shader_parameter("tint")
+
+
+func _tint_scanlines() -> void:
+	var hue := low_colour if warning else colour
+	var material := scanlines.material as ShaderMaterial
+	material.set_shader_parameter("tint", Color(hue, scanline_tint().a))
 
 
 func bar_width() -> float:

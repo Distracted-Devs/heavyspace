@@ -7,14 +7,16 @@
 draw_center = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scanlines"]
+resource_local_to_scene = true
 shader = ExtResource("2_scanlines")
 shader_parameter/tint = Color(0.3, 0.9, 1, 0.05)
 
-[node name="FuelGauge" type="CanvasLayer" unique_id=2048030871 node_paths=PackedStringArray("panel", "title", "bar")]
+[node name="FuelGauge" type="CanvasLayer" unique_id=2048030871 node_paths=PackedStringArray("panel", "title", "bar", "scanlines")]
 script = ExtResource("1_gauge")
 panel = NodePath("Panel")
 title = NodePath("Panel/Rows/Title")
 bar = NodePath("Panel/Rows/Bar")
+scanlines = NodePath("Panel/Rows/Bar/Scanlines")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=309231922]
 mouse_filter = 2

@@ -202,6 +202,10 @@ Changes to existing APIs are recorded in the files that own them:
   padding. Removed: the readout (`readout`, `readout_text()`,
   `seconds_left()`) and the segments (`segments`, `lit_segments()`). Text
   uses the theme's font.
+- Changed 2026-12-05: export `scanlines: ColorRect` (Components), which
+  `refresh` requires. Afterwards `scanline_tint()` has the colour of
+  `colour`, or `low_colour` while warning, and keeps the opacity set in
+  the scene.
 
 ### PathPredictor (`scripts/ui/path_predictor.gd`)
 - A `RefCounted` that works over `GravityRegistry`'s flat arrays.

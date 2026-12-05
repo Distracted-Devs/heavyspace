@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
-uniform vec4 line_colour : source_color = vec4(0.3, 0.9, 1.0, 0.0627451);
-uniform vec4 fill_colour : source_color = vec4(0.0, 0.04, 0.07, 0.35);
+uniform vec4 line_colour : source_color = vec4(0.6902, 0.1333, 0.7647, 0.5);
+uniform vec4 fill_colour : source_color = vec4(0.0, 0.0, 0.0, 0.35);
 uniform float cells = 12.0;
 uniform float line_px = 1.0;
 uniform vec2 size = vec2(256.0);

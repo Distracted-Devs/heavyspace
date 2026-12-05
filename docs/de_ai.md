@@ -26,13 +26,13 @@ input icons.
 - [x] **Warp prompt** (`scenes/ui/warp_prompt.tscn`)
 
 ## HUD
-- [ ] **Fuel gauge**, including the "LOW FUEL" flash
-- [ ] **Cargo gauge**
-- [ ] **Minimap** and its grid shader
-- [ ] **Target marker**
+- [x] **Fuel gauge**, including the "LOW FUEL" flash
+- [x] **Cargo gauge**
+- [x] **Minimap** and its grid shader
+- [x] **Target marker**
 - [ ] **Mass text**: the floating numbers
-- [ ] **Path predictor**: the trajectory line
-- [ ] **Orbit lines**
+- [x] **Path predictor**: the trajectory line
+- [x] **Orbit lines**
 
 ## Visual effects
 - [ ] **Warp in and out**
