@@ -21,12 +21,13 @@ drawing short dashes on radial lines streaming out from a centre.
   dashes moving outward at `speed_scale` (16), about 2% of cells lit. They
   show only during the warp, fade with the warp intensity, are centred on
   the ship on screen and use the speed lines' colour (0.8, 0.9, 1.0).
+  Taken out of the level afterwards: the user didn't want lines on the
+  warp. The effect and its shader stay, unused.
 - The boost keeps its radial blur. The warp no longer blurs, and the radial
   blur's warp aberration is off in the level (`warp_aberration` 0).
 - Chromatic aberration is a separate post-process effect, layered on top of
   the whole warp (distortion and motion lines) and easing with the warp.
-- The 3D speed lines don't react to the warp: the motion lines replace
-  them there.
+- The 3D speed lines don't react to the warp.
 - The warp's fade to black starts later (`fade_start` 0.8), so the
   distortion isn't hidden under it.
 
@@ -78,7 +79,7 @@ Agreed with the user on 2026-12-05.
   `resources/shaders/chromatic_aberration.gdshader`: red sampled outward and
   blue inward from a centre by `(uv − centre) × amount`, green unmoved. The
   rect ignores the mouse and starts hidden. In the level it comes last,
-  after `MotionLinesEffect`, so it splits the whole warp frame.
+  after `WarpDistortionEffect`, so it splits the whole warp frame.
 - Exports `warp_effect: WarpEffect`, `camera: Camera3D` and `focus: Node3D`
   (the ship's mesh) (Components); `max_amount ≥ 0` (0.015) (Aberration). A
   bad value is reported and ignored.
@@ -139,3 +140,8 @@ The steps, each with a **Done:** line. Ticked (✅) when done.
   lines don't stream on the warp (the ship is frozen on a warp out, so
   they're hidden).
 - **Done:** the level has no `warp_effect` on `SpeedLinesEffect`.
+
+### 24.7 No motion lines on the warp ✅
+- `MotionLinesEffect` removed from the level; the script, shader and tests
+  stay.
+- **Done:** the level has no `MotionLinesEffect`.
