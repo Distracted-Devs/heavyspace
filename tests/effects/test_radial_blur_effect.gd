@@ -77,7 +77,7 @@ func test_a_full_boost_eases_up_to_the_blur_strength() -> void:
 	assert_almost_eq(_parameter(&"strength"), _effect.strength, 1e-5)
 
 
-func test_a_warp_blurs_and_splits_the_colours() -> void:
+func test_a_warp_splits_the_colours_without_blurring() -> void:
 	var warp := WarpEffect.new()
 	warp.camera = add_child_autofree(Camera3D.new())
 	warp.mesh = add_child_autofree(Node3D.new())
@@ -86,7 +86,7 @@ func test_a_warp_blurs_and_splits_the_colours() -> void:
 	_effect.warp_effect = warp
 	warp.play_in()
 	_effect.update(STEP)
-	assert_almost_eq(_effect.strength, _effect.warp_blur, 1e-4)
+	assert_eq(_effect.strength, 0.0)
 	assert_almost_eq(_effect.aberration, _effect.warp_aberration, 1e-4)
 	assert_true(_effect.rect.visible)
 

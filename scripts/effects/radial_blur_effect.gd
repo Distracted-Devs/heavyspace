@@ -38,10 +38,6 @@ const SHOWN_ABERRATION := 0.0001
 			blur_speed = value
 
 @export_group("Warp")
-@export_range(0.0, 30.0, 0.1, "or_greater") var warp_blur := 10.0:
-	set(value):
-		if _not_negative(value, "warp_blur"):
-			warp_blur = value
 @export_range(0.0, 2.0, 0.01, "or_greater") var warp_aberration := 1.0:
 	set(value):
 		if _not_negative(value, "warp_aberration"):
@@ -84,7 +80,7 @@ func update(delta: float) -> void:
 	if _boost_blur < SHOWN_STRENGTH * 0.1:
 		_boost_blur = 0.0
 	var warp := warp_effect.intensity() if warp_effect != null else 0.0
-	strength = maxf(_boost_blur, warp_blur * warp)
+	strength = _boost_blur
 	aberration = warp_aberration * warp
 	rect.visible = strength > SHOWN_STRENGTH or aberration > SHOWN_ABERRATION
 	_shader.set_shader_parameter(&"strength", strength)

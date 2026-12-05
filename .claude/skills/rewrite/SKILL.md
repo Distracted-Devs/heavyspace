@@ -73,9 +73,9 @@ below.
   hides. Likewise don't pin tuned values (particle counts, scales, export
   defaults) or find nodes by path when an export or API reaches them.
 
-Formatting, spelling, warnings, the full suite and the smoke run all happen
-automatically after edits and when you finish a turn, so don't run them
-yourself. Fix whatever they report.
+Formatting, spelling and warnings are checked automatically after each edit.
+Run the full suite and the smoke run yourself (see AGENTS.md) before you
+finish a turn that changed code. Fix whatever they report.
 
 ## Finishing
 When every step's **Done** contract is met, tick the steps (✅) in the

@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dkgjirsun62v" path="res://scenes/ui/cargo_gauge.tscn" id="30_cargo_gauge"]
 [ext_resource type="Resource" uid="uid://g7gpuobtrc3u" path="res://resources/progression/skill_tree.tres" id="31_skill_tree"]
 [ext_resource type="Script" uid="uid://bfo8gdxhpq8lo" path="res://scripts/effects/grow_in_effect.gd" id="32_grow_in"]
-[ext_resource type="PackedScene" path="res://scenes/ui/warp_prompt.tscn" id="33_warp_prompt"]
+[ext_resource type="PackedScene" uid="uid://clo38feelccnp" path="res://scenes/ui/warp_prompt.tscn" id="33_warp_prompt"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial_overlay.tscn" id="34_tutorial"]
 [ext_resource type="Script" uid="uid://5vndp4tnwyvg" path="res://scripts/levels/settings_binder.gd" id="40_settings_binder"]
 [ext_resource type="Script" uid="uid://coloak5aphgmv" path="res://scripts/effects/camera_shake_effect.gd" id="41_camera_shake"]
@@ -38,6 +38,8 @@
 [ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="49_sound_pool"]
 [ext_resource type="AudioStream" uid="uid://bl0gd7ivemy3r" path="res://resources/audio/sfx/warp/warp_in_01.wav" id="50_warp_in"]
 [ext_resource type="AudioStream" uid="uid://bq2gjaeanmrxj" path="res://resources/audio/sfx/warp/warp_out_01.wav" id="51_warp_out"]
+[ext_resource type="Script" uid="uid://btbwd4ub1aliy" path="res://scripts/effects/motion_lines_effect.gd" id="52_motion_lines"]
+[ext_resource type="Script" uid="uid://cm7b8mhcivefa" path="res://scripts/effects/warp_distortion_effect.gd" id="53_warp_distortion"]
 
 [node name="GeneratedLevel" type="Node3D" unique_id=1472244937]
 
@@ -115,6 +117,10 @@ script = ExtResource("15_effect")
 camera = NodePath("../Player/CameraComponent/Camera3D")
 mesh = NodePath("../Player/Mesh")
 fade = NodePath("../WarpFade/Fade")
+warp_duration = 1.0
+warp_fov = 90.0
+stretch = 1.0
+fade_start = 0.8
 play_in_on_ready = true
 
 [node name="WarpSound" type="Node" parent="." unique_id=2030729023 node_paths=PackedStringArray("warp_effect", "in_sound", "out_sound")]
@@ -206,6 +212,22 @@ engine_meter = NodePath("../Player/EngineMeterComponent")
 camera = NodePath("../Player/CameraComponent/Camera3D")
 focus = NodePath("../Player/Mesh")
 warp_effect = NodePath("../WarpEffect")
+warp_aberration = 0.0
+
+[node name="WarpDistortionEffect" type="CanvasLayer" parent="." unique_id=1530000053 node_paths=PackedStringArray("warp_effect", "camera", "focus")]
+script = ExtResource("53_warp_distortion")
+warp_effect = NodePath("../WarpEffect")
+camera = NodePath("../Player/CameraComponent/Camera3D")
+focus = NodePath("../Player/Mesh")
+gaussian_sigma = 0.30000000000000004
+warp_in_power = 2.0
+warp_out_power = 2.0
+
+[node name="MotionLinesEffect" type="CanvasLayer" parent="." unique_id=1530000052 node_paths=PackedStringArray("warp_effect", "camera", "focus")]
+script = ExtResource("52_motion_lines")
+warp_effect = NodePath("../WarpEffect")
+camera = NodePath("../Player/CameraComponent/Camera3D")
+focus = NodePath("../Player/Mesh")
 
 [node name="WarpRumble" type="Node" parent="." unique_id=1530000019 node_paths=PackedStringArray("warp_effect")]
 script = ExtResource("43_warp_rumble")
@@ -229,3 +251,4 @@ lose_controller = NodePath("../LoseController")
 [node name="ShopJuice" type="Node" parent="." unique_id=1530000023 node_paths=PackedStringArray("shop")]
 script = ExtResource("47_shop_juice")
 shop = NodePath("../ShopOverlay")
+

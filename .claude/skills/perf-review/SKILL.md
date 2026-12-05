@@ -49,9 +49,9 @@ Rules of thumb:
 Present the table to the user and let them choose. Apply one option at a
 time and re-measure. Undo any that don't deliver what was measured.
 
-Formatting, spelling, warnings, the full suite and the smoke run all happen
-automatically after edits and when you finish a turn, so don't run them
-yourself. Fix whatever they report.
+Formatting, spelling and warnings are checked automatically after each edit.
+Run the full suite and the smoke run yourself (see AGENTS.md) before you
+finish a turn that changed code. Fix whatever they report.
 
 ## Finishing
 Once the user has decided on each option, record the final figures and the

@@ -465,14 +465,17 @@ to go ahead with every step, being told of each new or changed contract.
 - Exports `engine_meter`, `camera: Camera3D`, `focus: Node3D` (the ship's
   mesh) and an optional `warp_effect` (Components); `blur_strength ≥ 0`
   (2), `clear_radius` in [0, 1] (0.05), `falloff > 0` (0.35), `reach ≥ 0`
-  (0.12) and `blur_speed > 0` (4) (Blur); `warp_blur ≥ 0` (10) and
-  `warp_aberration ≥ 0` (1) (Warp). A bad value is reported and ignored.
+  (0.12) and `blur_speed > 0` (4) (Blur); `warp_aberration ≥ 0` (1)
+  (Warp). A bad value is reported and ignored.
 - `update(delta)` (each frame) requires the three components and `delta
   ≥ 0`. `strength` eases (`blur_speed`) towards `blur_strength ×
-  scaled_boost()`, then is at least `warp_blur ×` the warp intensity;
-  `aberration` is `warp_aberration ×` the intensity. The rect shows only
-  while either is above nothing, and the blur is centred on the focus on
-  screen (kept where it was while the focus is behind the camera).
+  scaled_boost()`; `aberration` is `warp_aberration ×` the warp intensity.
+  The rect shows only while either is above nothing, and the blur is
+  centred on the focus on screen (kept where it was while the focus is
+  behind the camera).
+- Changed 2026-12-05 (see [warp motion lines](24_warp_motion_lines.md)):
+  the warp no longer blurs; `WarpDistortionEffect` and `MotionLinesEffect`
+  draw it instead.
 
 ### RumbleSource (`scripts/effects/rumble/rumble_source.gd`)
 - The base of the rumble effects below, each feeding the `Rumble`
