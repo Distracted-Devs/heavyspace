@@ -1,12 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dayppmqvecqhs"]
 
-[ext_resource type="Script" path="res://scripts/ui/title_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://dyg31aucen2rt" path="res://scripts/ui/title_menu.gd" id="1_menu"]
 [ext_resource type="Theme" uid="uid://bgei2k013omi7" path="res://resources/ui/holo_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://blsa7ah0v8xq1" path="res://resources/ui/title_logo.png" id="3_logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_list.tscn" id="4_options"]
-[ext_resource type="Script" path="res://scripts/ui/menu_sound.gd" id="5_menu_sound"]
+[ext_resource type="Script" uid="uid://csrtde2ydkacs" path="res://scripts/ui/menu_sound.gd" id="5_menu_sound"]
 
-[node name="TitleMenu" type="CanvasLayer" node_paths=PackedStringArray("main_page", "options_page", "start_button", "options_button", "exit_button", "options_list", "back_button")]
+[node name="TitleMenu" type="CanvasLayer" unique_id=195487000 node_paths=PackedStringArray("main_page", "options_page", "start_button", "options_button", "exit_button", "options_list", "back_button")]
 layer = 40
 script = ExtResource("1_menu")
 main_page = NodePath("Root/Side/Centre/Column/Main")
@@ -17,7 +17,7 @@ exit_button = NodePath("Root/Side/Centre/Column/Main/Exit")
 options_list = NodePath("Root/Side/Centre/Column/Options/OptionsList")
 back_button = NodePath("Root/Side/Centre/Column/Options/Back")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=1646964691]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
-[node name="Side" type="MarginContainer" parent="Root"]
+[node name="Side" type="MarginContainer" parent="Root" unique_id=849791612]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
@@ -35,15 +35,15 @@ anchor_right = 0.42
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Centre" type="CenterContainer" parent="Root/Side"]
+[node name="Centre" type="CenterContainer" parent="Root/Side" unique_id=1774941783]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Column" type="VBoxContainer" parent="Root/Side/Centre"]
+[node name="Column" type="VBoxContainer" parent="Root/Side/Centre" unique_id=1401219645]
 layout_mode = 2
 theme_override_constants/separation = 28
 
-[node name="Logo" type="TextureRect" parent="Root/Side/Centre/Column"]
+[node name="Logo" type="TextureRect" parent="Root/Side/Centre/Column" unique_id=110325097]
 texture_filter = 5
 custom_minimum_size = Vector2(520, 190)
 layout_mode = 2
@@ -53,45 +53,45 @@ texture = ExtResource("3_logo")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Main" type="VBoxContainer" parent="Root/Side/Centre/Column"]
+[node name="Main" type="VBoxContainer" parent="Root/Side/Centre/Column" unique_id=1639495366]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 14
 
-[node name="Start" type="Button" parent="Root/Side/Centre/Column/Main"]
+[node name="Start" type="Button" parent="Root/Side/Centre/Column/Main" unique_id=1191077821]
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 theme_type_variation = &"HoloButton"
 text = "START"
 
-[node name="Options" type="Button" parent="Root/Side/Centre/Column/Main"]
+[node name="Options" type="Button" parent="Root/Side/Centre/Column/Main" unique_id=590162675]
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 theme_type_variation = &"HoloButton"
 text = "OPTIONS"
 
-[node name="Exit" type="Button" parent="Root/Side/Centre/Column/Main"]
+[node name="Exit" type="Button" parent="Root/Side/Centre/Column/Main" unique_id=1594100076]
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 theme_type_variation = &"HoloButton"
 text = "EXIT"
 
-[node name="Options" type="VBoxContainer" parent="Root/Side/Centre/Column"]
+[node name="Options" type="VBoxContainer" parent="Root/Side/Centre/Column" unique_id=899708425]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 14
 
-[node name="OptionsList" parent="Root/Side/Centre/Column/Options" instance=ExtResource("4_options")]
+[node name="OptionsList" parent="Root/Side/Centre/Column/Options" unique_id=876828024 instance=ExtResource("4_options")]
 layout_mode = 2
 
-[node name="Back" type="Button" parent="Root/Side/Centre/Column/Options"]
+[node name="Back" type="Button" parent="Root/Side/Centre/Column/Options" unique_id=800699113]
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 theme_type_variation = &"HoloButton"
 text = "BACK"
 
-[node name="MenuSound" type="Node" parent="." node_paths=PackedStringArray("menu", "back_buttons")]
+[node name="MenuSound" type="Node" parent="." unique_id=1282582692 node_paths=PackedStringArray("menu", "back_buttons")]
 script = ExtResource("5_menu_sound")
 menu = NodePath("..")
 back_buttons = [NodePath("../Root/Side/Centre/Column/Options/Back")]

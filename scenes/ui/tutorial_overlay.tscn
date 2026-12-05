@@ -9,25 +9,25 @@
 
 [sub_resource type="Resource" id="Step_pitch"]
 script = ExtResource("6_step")
-title = "PITCH"
+title = "MOVE UP/DOWN"
 hint = "tip the nose up and down"
 actions = Array[StringName]([&"pitch_down", &"pitch_up"])
 
 [sub_resource type="Resource" id="Step_yaw"]
 script = ExtResource("6_step")
-title = "YAW"
+title = "MOVE LEFT/RIGHT"
 hint = "swing the nose left and right"
 actions = Array[StringName]([&"turn_left", &"turn_right"])
 
 [sub_resource type="Resource" id="Step_roll"]
 script = ExtResource("6_step")
-title = "ROLL"
+title = "SPIN LEFT/RIGHT"
 hint = "roll the ship over"
 actions = Array[StringName]([&"roll_left", &"roll_right"])
 
 [sub_resource type="Resource" id="Step_look"]
 script = ExtResource("6_step")
-title = "LOOK"
+title = "LOOK AROUND"
 hint = "look around with the camera"
 actions = Array[StringName]([&"look_up", &"look_down", &"look_left", &"look_right"])
 keyboard_fallback = "mouse_xy"

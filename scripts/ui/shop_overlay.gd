@@ -169,7 +169,7 @@ func _turn_sky(delta: float) -> void:
 func _refresh() -> void:
 	if not is_open:
 		return
-	level_label.text = "PILOT LV %d" % progression.player_level()
+	level_label.text = "PILOT LVL %d" % progression.player_level()
 	bank_label.text = "BANK %s" % MassText.mkg(progression.bank)
 	for node_view in views:
 		node_view.show_node(node_view.node, progression)

@@ -8,7 +8,7 @@
 [ext_resource type="Resource" path="res://resources/progression/effects/booster_effect.tres" id="6_booster"]
 [ext_resource type="Resource" path="res://resources/progression/effects/pickup_radius_effect.tres" id="7_pickup"]
 [ext_resource type="Resource" path="res://resources/progression/effects/mining_effect.tres" id="8_mining"]
-[ext_resource type="Resource" path="res://resources/progression/effects/missing_fuel_boost_effect.tres" id="9_boost"]
+[ext_resource type="Resource" uid="uid://clqow1gjsst47" path="res://resources/progression/effects/missing_fuel_boost_effect.tres" id="9_boost"]
 [ext_resource type="Resource" path="res://resources/progression/effects/manoeuvring_effect.tres" id="10_manoeuvre"]
 [ext_resource type="Resource" path="res://resources/progression/effects/mass_efficiency_effect.tres" id="11_mass"]
 
@@ -23,7 +23,7 @@ cost = 5.0
 [sub_resource type="Resource" id="Node_fuel_tank"]
 script = ExtResource("2_node")
 id = &"fuel_tank"
-title = "Fuel tank size +25%"
+title = "Fuel Tank Size +25%"
 effect = ExtResource("4_fuel")
 step = 0.25
 max_buys = 5
@@ -33,7 +33,7 @@ grid = Vector2(1, -1)
 [sub_resource type="Resource" id="Node_refill_rate"]
 script = ExtResource("2_node")
 id = &"refill_rate"
-title = "Fuel refill rate +10%"
+title = "Fuel Refill Rate +10%"
 effect = ExtResource("5_refill")
 step = 0.1
 max_buys = 5
@@ -43,7 +43,7 @@ grid = Vector2(1, 0)
 [sub_resource type="Resource" id="Node_booster"]
 script = ExtResource("2_node")
 id = &"booster"
-title = "Booster strength +20%"
+title = "Booster Strength +20%"
 effect = ExtResource("6_booster")
 max_buys = 5
 required_level = 1
@@ -63,7 +63,7 @@ grid = Vector2(2, 0)
 [sub_resource type="Resource" id="Node_pickup_radius"]
 script = ExtResource("2_node")
 id = &"pickup_radius"
-title = "Pickup radius +20%"
+title = "Pickup Radius +20%"
 effect = ExtResource("7_pickup")
 max_buys = 5
 required_level = 6
@@ -72,7 +72,7 @@ grid = Vector2(3, -2)
 [sub_resource type="Resource" id="Node_mining"]
 script = ExtResource("2_node")
 id = &"mining"
-title = "Mining efficiency +20%"
+title = "Mining Efficiency +20%"
 effect = ExtResource("8_mining")
 max_buys = 5
 required_level = 6
@@ -81,7 +81,7 @@ grid = Vector2(3, -1)
 [sub_resource type="Resource" id="Node_boost_missing_fuel"]
 script = ExtResource("2_node")
 id = &"boost_missing_fuel"
-title = "10% booster strength per 10% missing fuel"
+title = "10% Booster Strength per 10% missing fuel"
 effect = ExtResource("9_boost")
 step = 1.0
 cost = 15.0
@@ -100,7 +100,7 @@ grid = Vector2(3, 1)
 [sub_resource type="Resource" id="Node_mass_efficiency"]
 script = ExtResource("2_node")
 id = &"mass_efficiency"
-title = "Cargo efficiency +15%"
+title = "Cargo Efficiency +15%"
 effect = ExtResource("11_mass")
 step = 0.15
 max_buys = 5

@@ -152,7 +152,7 @@ theme_override_colors/font_color = Color(0.6901961, 0.13333334, 0.7647059, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/icon_max_width = 26
 theme_override_font_sizes/font_size = 18
-text = " WARP IN >>"
+text = " >> WARP READY >>"
 flat = true
 
 [node name="WarpIcon" type="Node" parent="Hints/Row/WarpButton" unique_id=1904326695 node_paths=PackedStringArray("button")]

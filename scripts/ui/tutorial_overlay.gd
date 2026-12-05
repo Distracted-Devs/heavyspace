@@ -105,7 +105,7 @@ func refresh(delta: float) -> void:
 
 func _on_step_started(index: int) -> void:
 	var step := training.steps[index]
-	header.text = "FLIGHT TRAINING %d/%d" % [index + 1, training.steps.size()]
+	header.text = "CONTROLS %d/%d" % [index + 1, training.steps.size()]
 	prompt.keyboard_fallback = step.keyboard_fallback
 	prompt.actions = step.actions
 	prompt.text = step.title
@@ -114,7 +114,8 @@ func _on_step_started(index: int) -> void:
 
 
 func _on_step_completed(_index: int) -> void:
-	_say("NICE!", &"HoloGold")
+	pass
+	# _say("NICE!", &"HoloGold")
 
 
 func _on_training_finished() -> void:
@@ -129,8 +130,8 @@ func _start_objective() -> void:
 	header.text = "OBJECTIVE"
 	prompt.keyboard_fallback = ""
 	prompt.actions = []
-	prompt.text = "MINE YOUR QUOTA"
-	_say("FLY INTO BODIES SMALLER THAN YOU TO FILL YOUR TANKS", &"HoloText")
+	prompt.text = "COLLECT CARGO"
+	_say("FILL YOUR CARGO TANKS BY FLYING TOWARD SMALL ASTEROIDS", &"HoloText")
 	bar.visible = false
 
 
@@ -138,7 +139,7 @@ func _advance_objective(delta: float) -> void:
 	if _mining and player.cargo.stored > 0.0:
 		_mining = false
 		_linger = objective_linger
-		prompt.text = "NICE! KEEP MINING"
+		prompt.text = "KEEP GOING"
 		_say("FILL EVERY TANK, THEN WARP OUT", &"HoloGold")
 	if _mining:
 		_point_at_cargo()

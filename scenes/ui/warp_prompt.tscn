@@ -37,7 +37,7 @@ theme_override_constants/separation = 2
 layout_mode = 2
 theme_type_variation = &"HoloGold"
 theme_override_font_sizes/font_size = 14
-text = "QUOTA MET"
+text = "WARP READY"
 horizontal_alignment = 1
 
 [node name="Warp" type="HBoxContainer" parent="Stack/Centre/Panel/Rows" unique_id=936492480]
