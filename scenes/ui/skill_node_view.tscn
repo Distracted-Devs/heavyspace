@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c1x2xg6pkugni"]
 
-[ext_resource type="Script" path="res://scripts/ui/skill_node_view.gd" id="1_view"]
+[ext_resource type="Script" uid="uid://dhrvbgqtk8rbi" path="res://scripts/ui/skill_node_view.gd" id="1_view"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab"]
 bg_color = Color(0, 0.04, 0.07, 0.75)
@@ -10,7 +10,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 0.9)
 
-[node name="SkillNodeView" type="Button" node_paths=PackedStringArray("footer", "tab", "tab_panel", "slots")]
+[node name="SkillNodeView" type="Button" unique_id=1048147194 node_paths=PackedStringArray("footer", "tab", "tab_panel", "slots")]
 custom_minimum_size = Vector2(240, 140)
 offset_right = 240.0
 offset_bottom = 140.0
@@ -21,34 +21,38 @@ footer = NodePath("Footer")
 tab = NodePath("TabPanel/Tab")
 tab_panel = NodePath("TabPanel")
 slots = NodePath("Slots")
+cyan = Color(0, 0.5764706, 0.8392157, 1)
+magenta = Color(0.6901961, 0.13333334, 0.7647059, 1)
+gold = Color(0.72156864, 0.7882353, 0.38431373, 1)
+amber = Color(0.72156864, 0.7882353, 0.38431373, 1)
+green = Color(1.8770993e-06, 0.6989203, 0.2955933, 1)
+red = Color(0.7882353, 0.24313726, 0.19607843, 1)
 
-[node name="Footer" type="Label" parent="."]
+[node name="Footer" type="Label" parent="." unique_id=701988932]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 100.0
 offset_right = 232.0
 offset_bottom = 128.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 19
 horizontal_alignment = 1
 
-[node name="TabPanel" type="PanelContainer" parent="."]
+[node name="TabPanel" type="PanelContainer" parent="." unique_id=878628433]
 layout_mode = 0
 offset_left = 148.0
-offset_top = -26.0
 offset_right = 240.0
-offset_bottom = 2.0
+offset_bottom = 28.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tab")
 
-[node name="Tab" type="Label" parent="TabPanel"]
+[node name="Tab" type="Label" parent="TabPanel" unique_id=487212595]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Slots" type="Control" parent="."]
-layout_mode = 0
+[node name="Slots" type="Control" parent="." unique_id=1902258145]
+anchors_preset = 0
 offset_top = 148.0
 offset_right = 240.0
 offset_bottom = 168.0

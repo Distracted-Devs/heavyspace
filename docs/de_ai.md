@@ -6,9 +6,9 @@ bounce, crash bounce, camera shake), planets, sun, sky, ship model, fonts and
 input icons.
 
 ## Shared UI look (do this first)
-- [ ] `resources/ui/holo_theme.tres`: glass panels and the cyan, gold and
+- [x] `resources/ui/holo_theme.tres`: glass panels and the cyan, gold and
   magenta text styles
-- [ ] Holo and arcade scanline shaders
+- [x] Holo and arcade scanline shaders
   (`resources/shaders/holo_scanlines.gdshader`,
   `resources/shaders/arcade_scanlines.gdshader`)
 
@@ -46,3 +46,9 @@ input icons.
 - [ ] **Text**: menu wording, tutorial lines, and skill names and
   descriptions (`resources/progression/skill_tree.tres`,
   `resources/progression/effects/*.tres`)
+
+# Notes
+Colours:
+- 0093d6 blue
+- b8c962 green 
+- b022c3 purple 

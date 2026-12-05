@@ -1,27 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dkgjirsun62v"]
 
-[ext_resource type="Script" path="res://scripts/ui/cargo_gauge.gd" id="1_cargo_gauge"]
+[ext_resource type="Script" uid="uid://cgpk12cgr6dng" path="res://scripts/ui/cargo_gauge.gd" id="1_cargo_gauge"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 draw_center = false
 
-[node name="CargoGauge" type="CanvasLayer" node_paths=PackedStringArray("panel", "title", "bar")]
+[node name="CargoGauge" type="CanvasLayer" unique_id=509572766 node_paths=PackedStringArray("panel", "title", "bar")]
 script = ExtResource("1_cargo_gauge")
 panel = NodePath("Panel")
 title = NodePath("Panel/Rows/Title")
 bar = NodePath("Panel/Rows/Bar")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=1217068549]
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Rows" type="VBoxContainer" parent="Panel"]
+[node name="Rows" type="VBoxContainer" parent="Panel" unique_id=1343706931]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Title" type="Label" parent="Panel/Rows"]
-theme_override_colors/font_color = Color(0.95, 0.7, 0.15, 0.8)
+[node name="Title" type="Label" parent="Panel/Rows" unique_id=396591894]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.7882353, 0.38431373, 1)
 text = "CARGO"
 
-[node name="Bar" type="Control" parent="Panel/Rows"]
+[node name="Bar" type="Control" parent="Panel/Rows" unique_id=1689258236]
+layout_mode = 2
 mouse_filter = 2

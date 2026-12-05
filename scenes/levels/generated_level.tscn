@@ -15,25 +15,25 @@
 [ext_resource type="Script" uid="uid://c5myowtj6uwrd" path="res://scripts/levels/run_starter.gd" id="13_starter"]
 [ext_resource type="Script" uid="uid://c641isj8g288n" path="res://scripts/levels/warp_controller.gd" id="14_warp"]
 [ext_resource type="Script" uid="uid://balfw0sj2q5yt" path="res://scripts/effects/warp_effect.gd" id="15_effect"]
-[ext_resource type="PackedScene" path="res://scenes/ui/shop_overlay.tscn" id="16_shop"]
-[ext_resource type="Environment" path="res://resources/environments/space.tres" id="24_space"]
+[ext_resource type="PackedScene" uid="uid://cdow7p7nljch7" path="res://scenes/ui/shop_overlay.tscn" id="16_shop"]
+[ext_resource type="Environment" uid="uid://b3iv14golu1xx" path="res://resources/environments/space.tres" id="24_space"]
 [ext_resource type="PackedScene" path="res://scenes/bodies/sun.tscn" id="25_sun"]
-[ext_resource type="Script" path="res://scripts/effects/crash_effect.gd" id="26_crash"]
-[ext_resource type="PackedScene" path="res://scenes/ui/fuel_gauge.tscn" id="27_gauge"]
+[ext_resource type="Script" uid="uid://dhswos2num4i6" path="res://scripts/effects/crash_effect.gd" id="26_crash"]
+[ext_resource type="PackedScene" uid="uid://88kqls2wlt5i" path="res://scenes/ui/fuel_gauge.tscn" id="27_gauge"]
 [ext_resource type="PackedScene" path="res://scenes/ui/minimap.tscn" id="28_minimap"]
-[ext_resource type="PackedScene" path="res://scenes/ui/cargo_gauge.tscn" id="30_cargo_gauge"]
-[ext_resource type="Resource" path="res://resources/progression/skill_tree.tres" id="31_skill_tree"]
-[ext_resource type="Script" path="res://scripts/effects/grow_in_effect.gd" id="32_grow_in"]
+[ext_resource type="PackedScene" uid="uid://dkgjirsun62v" path="res://scenes/ui/cargo_gauge.tscn" id="30_cargo_gauge"]
+[ext_resource type="Resource" uid="uid://g7gpuobtrc3u" path="res://resources/progression/skill_tree.tres" id="31_skill_tree"]
+[ext_resource type="Script" uid="uid://bfo8gdxhpq8lo" path="res://scripts/effects/grow_in_effect.gd" id="32_grow_in"]
 [ext_resource type="PackedScene" path="res://scenes/ui/warp_prompt.tscn" id="33_warp_prompt"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial_overlay.tscn" id="34_tutorial"]
-[ext_resource type="Script" path="res://scripts/levels/settings_binder.gd" id="40_settings_binder"]
-[ext_resource type="Script" path="res://scripts/effects/camera_shake_effect.gd" id="41_camera_shake"]
-[ext_resource type="Script" path="res://scripts/effects/radial_blur_effect.gd" id="42_radial_blur"]
-[ext_resource type="Script" path="res://scripts/effects/rumble/warp_rumble.gd" id="43_warp_rumble"]
-[ext_resource type="Script" path="res://scripts/effects/rumble/crash_rumble.gd" id="44_crash_rumble"]
-[ext_resource type="Script" path="res://scripts/effects/time_scale_effect.gd" id="45_time_scale"]
-[ext_resource type="Script" path="res://scripts/effects/crash_bounce_effect.gd" id="46_crash_bounce"]
-[ext_resource type="Script" path="res://scripts/ui/shop_juice.gd" id="47_shop_juice"]
+[ext_resource type="Script" uid="uid://5vndp4tnwyvg" path="res://scripts/levels/settings_binder.gd" id="40_settings_binder"]
+[ext_resource type="Script" uid="uid://coloak5aphgmv" path="res://scripts/effects/camera_shake_effect.gd" id="41_camera_shake"]
+[ext_resource type="Script" uid="uid://6bbbkot1h3lo" path="res://scripts/effects/radial_blur_effect.gd" id="42_radial_blur"]
+[ext_resource type="Script" uid="uid://cmjceirmrn2wc" path="res://scripts/effects/rumble/warp_rumble.gd" id="43_warp_rumble"]
+[ext_resource type="Script" uid="uid://dem1sqf7oewsh" path="res://scripts/effects/rumble/crash_rumble.gd" id="44_crash_rumble"]
+[ext_resource type="Script" uid="uid://csmwrgqigrdii" path="res://scripts/effects/time_scale_effect.gd" id="45_time_scale"]
+[ext_resource type="Script" uid="uid://bb007c1nsprxk" path="res://scripts/effects/crash_bounce_effect.gd" id="46_crash_bounce"]
+[ext_resource type="Script" uid="uid://bhw5q6q8p3kce" path="res://scripts/ui/shop_juice.gd" id="47_shop_juice"]
 [ext_resource type="Script" uid="uid://758ipvsr3j08" path="res://scripts/effects/audio/warp_sound.gd" id="48_warp_sound"]
 [ext_resource type="Script" uid="uid://bh3yfdifmnyvm" path="res://scripts/audio/sound_pool.gd" id="49_sound_pool"]
 [ext_resource type="AudioStream" uid="uid://bl0gd7ivemy3r" path="res://resources/audio/sfx/warp/warp_in_01.wav" id="50_warp_in"]
@@ -42,21 +42,6 @@
 [node name="GeneratedLevel" type="Node3D" unique_id=1472244937]
 
 [node name="Player" parent="." unique_id=976860773 instance=ExtResource("1_player")]
-
-[node name="ThrustEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
-warp_effect = NodePath("../../WarpEffect")
-
-[node name="CameraFollowEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
-warp_effect = NodePath("../../WarpEffect")
-
-[node name="SpeedLinesEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
-warp_effect = NodePath("../../WarpEffect")
-
-[node name="PickupComponent" parent="Player" node_paths=PackedStringArray("pool")]
-pool = NodePath("../../LiveBodyPool")
-
-[node name="PassThroughComponent" parent="Player" node_paths=PackedStringArray("pool")]
-pool = NodePath("../../LiveBodyPool")
 
 [node name="Clock" type="Node" parent="." unique_id=2030729022]
 script = ExtResource("2_clock")
@@ -101,14 +86,16 @@ time_scale_effect = NodePath("../TimeScaleEffect")
 
 [node name="RunStarter" type="Node" parent="." unique_id=1530000001 node_paths=PackedStringArray("player")]
 script = ExtResource("13_starter")
-tree = ExtResource("31_skill_tree")
 player = NodePath("../Player")
+tree = ExtResource("31_skill_tree")
 
 [node name="WarpController" type="Node" parent="." unique_id=1530000002 node_paths=PackedStringArray("player", "lose_controller", "warp_effect")]
 script = ExtResource("14_warp")
 player = NodePath("../Player")
 lose_controller = NodePath("../LoseController")
 warp_effect = NodePath("../WarpEffect")
+warp_needs_all_tanks = false
+tanks_to_warp = 0
 
 [node name="WarpEffect" type="Node" parent="." unique_id=1530000003 node_paths=PackedStringArray("camera", "mesh", "fade")]
 script = ExtResource("15_effect")

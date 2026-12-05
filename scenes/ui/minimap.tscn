@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cd6f13kd2sijx"]
 
-[ext_resource type="Script" path="res://scripts/ui/minimap.gd" id="1_map"]
-[ext_resource type="Shader" path="res://resources/shaders/minimap_grid.gdshader" id="2_grid"]
-[ext_resource type="Shader" path="res://resources/shaders/arcade_scanlines.gdshader" id="3_scanlines"]
+[ext_resource type="Script" uid="uid://d3shs6yf4b74h" path="res://scripts/ui/minimap.gd" id="1_map"]
+[ext_resource type="Shader" uid="uid://bepvqryqydms4" path="res://resources/shaders/minimap_grid.gdshader" id="2_grid"]
+[ext_resource type="Shader" uid="uid://dqvveiu0pjbs3" path="res://resources/shaders/arcade_scanlines.gdshader" id="3_scanlines"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 bg_color = Color(0.04, 0.04, 0.08, 0.8)
@@ -47,7 +47,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(1, 1, 1, 1)
 
-[node name="Minimap" type="CanvasLayer" node_paths=PackedStringArray("frame", "border", "grid", "map_root", "camera", "ship_marker", "path")]
+[node name="Minimap" type="CanvasLayer" unique_id=1077155119 node_paths=PackedStringArray("frame", "border", "grid", "map_root", "camera", "ship_marker", "path")]
 script = ExtResource("1_map")
 frame = NodePath("Frame")
 border = NodePath("Frame/Border")
@@ -56,8 +56,13 @@ map_root = NodePath("Frame/View/Viewport/Map")
 camera = NodePath("Frame/View/Viewport/Map/Camera")
 ship_marker = NodePath("Frame/View/Viewport/Map/ShipMarker")
 path = NodePath("Frame/View/Viewport/Map/Path")
+edible_colour = Color(0.72156864, 0.7882353, 0.38431373, 1)
+impact_colour = Color(0.79607844, 0.2509804, 0.2, 1)
+escape_colour = Color(0.72156864, 0.7882353, 0.38431373, 1)
+orbit_colour = Color(0.6901961, 0.13333334, 0.7647059, 1)
+path_colour = Color(0, 0.5764706, 0.8392157, 1)
 
-[node name="Frame" type="Panel" parent="."]
+[node name="Frame" type="Panel" parent="." unique_id=201273580]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -65,17 +70,17 @@ grow_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
-[node name="Grid" type="ColorRect" parent="Frame"]
+[node name="Grid" type="ColorRect" parent="Frame" unique_id=1355224631]
 material = SubResource("ShaderMaterial_grid")
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="View" type="SubViewportContainer" parent="Frame"]
-anchors_preset = 15
+[node name="View" type="SubViewportContainer" parent="Frame" unique_id=1632207439]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -83,49 +88,48 @@ grow_vertical = 2
 mouse_filter = 2
 stretch = true
 
-[node name="Viewport" type="SubViewport" parent="Frame/View"]
+[node name="Viewport" type="SubViewport" parent="Frame/View" unique_id=1143087559]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 msaa_3d = 2
-size = Vector2i(256, 256)
+size = Vector2i(2, 2)
 render_target_update_mode = 4
 
-[node name="Map" type="Node3D" parent="Frame/View/Viewport"]
+[node name="Map" type="Node3D" parent="Frame/View/Viewport" unique_id=1021826440]
 
-[node name="Camera" type="Camera3D" parent="Frame/View/Viewport/Map"]
+[node name="Camera" type="Camera3D" parent="Frame/View/Viewport/Map" unique_id=296058042]
 current = true
 fov = 40.0
 
-[node name="Light" type="DirectionalLight3D" parent="Frame/View/Viewport/Map/Camera"]
+[node name="Light" type="DirectionalLight3D" parent="Frame/View/Viewport/Map/Camera" unique_id=474878975]
 
-[node name="Environment" type="WorldEnvironment" parent="Frame/View/Viewport/Map"]
+[node name="Environment" type="WorldEnvironment" parent="Frame/View/Viewport/Map" unique_id=2016897312]
 environment = SubResource("Environment_map")
 
-[node name="ShipMarker" type="Node3D" parent="Frame/View/Viewport/Map"]
+[node name="ShipMarker" type="Node3D" parent="Frame/View/Viewport/Map" unique_id=1780409818]
 
-[node name="Cone" type="MeshInstance3D" parent="Frame/View/Viewport/Map/ShipMarker"]
+[node name="Cone" type="MeshInstance3D" parent="Frame/View/Viewport/Map/ShipMarker" unique_id=129542638]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 mesh = SubResource("CylinderMesh_cone")
 
-[node name="Path" type="MeshInstance3D" parent="Frame/View/Viewport/Map"]
+[node name="Path" type="MeshInstance3D" parent="Frame/View/Viewport/Map" unique_id=525197691]
 material_override = SubResource("StandardMaterial3D_path")
 
-[node name="Scanlines" type="ColorRect" parent="Frame"]
+[node name="Scanlines" type="ColorRect" parent="Frame" unique_id=1387161791]
 material = SubResource("ShaderMaterial_scanlines")
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Border" type="Panel" parent="Frame"]
-anchors_preset = 15
+[node name="Border" type="Panel" parent="Frame" unique_id=1395009877]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_border")
-

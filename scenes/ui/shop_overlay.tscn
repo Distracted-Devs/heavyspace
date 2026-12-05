@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cdow7p7nljch7"]
 
-[ext_resource type="Script" path="res://scripts/ui/shop_overlay.gd" id="1_shop"]
-[ext_resource type="Script" path="res://scripts/ui/shop_camera.gd" id="2_camera"]
-[ext_resource type="Environment" path="res://resources/environments/space.tres" id="3_space"]
-[ext_resource type="Shader" path="res://resources/shaders/holo_scanlines.gdshader" id="4_scanlines"]
-[ext_resource type="Theme" path="res://resources/ui/holo_theme.tres" id="5_theme"]
-[ext_resource type="Script" path="res://scripts/ui/input_prompt.gd" id="6_prompt"]
-[ext_resource type="Script" path="res://scripts/ui/button_prompt_icon.gd" id="7_button_icon"]
-[ext_resource type="Script" path="res://scripts/ui/shop_guide.gd" id="8_guide"]
-[ext_resource type="Script" path="res://scripts/effects/bounce_effect.gd" id="9_bounce"]
-[ext_resource type="Script" path="res://scripts/effects/pulse_effect.gd" id="10_pulse"]
-[ext_resource type="Script" path="res://scripts/ui/menu_sound.gd" id="11_menu_sound"]
+[ext_resource type="Script" uid="uid://bv2x3pbdrtvl" path="res://scripts/ui/shop_overlay.gd" id="1_shop"]
+[ext_resource type="Script" uid="uid://78amnkmk0gt5" path="res://scripts/ui/shop_camera.gd" id="2_camera"]
+[ext_resource type="Environment" uid="uid://b3iv14golu1xx" path="res://resources/environments/space.tres" id="3_space"]
+[ext_resource type="Shader" uid="uid://dqyadmh5fq7r8" path="res://resources/shaders/holo_scanlines.gdshader" id="4_scanlines"]
+[ext_resource type="Theme" uid="uid://bgei2k013omi7" path="res://resources/ui/holo_theme.tres" id="5_theme"]
+[ext_resource type="Script" uid="uid://dd1sjh1gysy1l" path="res://scripts/ui/input_prompt.gd" id="6_prompt"]
+[ext_resource type="Script" uid="uid://dagiunm2tfg4q" path="res://scripts/ui/button_prompt_icon.gd" id="7_button_icon"]
+[ext_resource type="Script" uid="uid://brolweqjw54jl" path="res://scripts/ui/shop_guide.gd" id="8_guide"]
+[ext_resource type="Script" uid="uid://boleiw16wifib" path="res://scripts/effects/bounce_effect.gd" id="9_bounce"]
+[ext_resource type="Script" uid="uid://cnxfod5337368" path="res://scripts/effects/pulse_effect.gd" id="10_pulse"]
+[ext_resource type="Script" uid="uid://csrtde2ydkacs" path="res://scripts/ui/menu_sound.gd" id="11_menu_sound"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 14.0
@@ -26,8 +26,9 @@ border_color = Color(0.3, 0.9, 1, 0.6)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scanlines"]
 shader = ExtResource("4_scanlines")
+shader_parameter/tint = Color(0.3, 0.9, 1, 0.05)
 
-[node name="ShopOverlay" type="CanvasLayer" node_paths=PackedStringArray("camera", "view", "tree_area", "level_label", "bank_label", "warp_button", "sky_camera")]
+[node name="ShopOverlay" type="CanvasLayer" unique_id=376938818 node_paths=PackedStringArray("camera", "view", "tree_area", "level_label", "bank_label", "warp_button", "sky_camera")]
 process_mode = 3
 layer = 30
 script = ExtResource("1_shop")
@@ -39,10 +40,10 @@ bank_label = NodePath("Header/Rows/BankLabel")
 warp_button = NodePath("Hints/Row/WarpButton")
 sky_camera = NodePath("Sky/SkyViewport/SkyCamera")
 
-[node name="ShopCamera" type="Node" parent="."]
+[node name="ShopCamera" type="Node" parent="." unique_id=1796815854]
 script = ExtResource("2_camera")
 
-[node name="Sky" type="SubViewportContainer" parent="."]
+[node name="Sky" type="SubViewportContainer" parent="." unique_id=122645562]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -51,19 +52,19 @@ grow_vertical = 2
 mouse_filter = 2
 stretch = true
 
-[node name="SkyViewport" type="SubViewport" parent="Sky"]
+[node name="SkyViewport" type="SubViewport" parent="Sky" unique_id=1912015065]
 own_world_3d = true
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Sky/SkyViewport"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Sky/SkyViewport" unique_id=366968873]
 environment = ExtResource("3_space")
 
-[node name="SkyCamera" type="Camera3D" parent="Sky/SkyViewport"]
+[node name="SkyCamera" type="Camera3D" parent="Sky/SkyViewport" unique_id=1243140128]
 fov = 70.0
 
-[node name="View" type="Control" parent="."]
+[node name="View" type="Control" parent="." unique_id=1891771704]
 clip_contents = true
 layout_mode = 3
 anchors_preset = 15
@@ -73,37 +74,37 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Tree" type="Control" parent="View"]
-layout_mode = 0
+[node name="Tree" type="Control" parent="View" unique_id=1088904107]
+anchors_preset = 0
 mouse_filter = 2
 
-[node name="Header" type="PanelContainer" parent="."]
+[node name="Header" type="PanelContainer" parent="." unique_id=1622554507]
 offset_left = 28.0
 offset_top = 24.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Rows" type="VBoxContainer" parent="Header"]
+[node name="Rows" type="VBoxContainer" parent="Header" unique_id=1877298909]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Header/Rows"]
+[node name="Title" type="Label" parent="Header/Rows" unique_id=1354523920]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.3, 0.8, 1)
+theme_override_colors/font_color = Color(0.6901961, 0.13333334, 0.7647059, 1)
 theme_override_font_sizes/font_size = 40
 text = "SHOP"
 
-[node name="LevelLabel" type="Label" parent="Header/Rows"]
+[node name="LevelLabel" type="Label" parent="Header/Rows" unique_id=200426372]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
+theme_override_colors/font_color = Color(0, 0.5764706, 0.8392157, 1)
 theme_override_font_sizes/font_size = 22
 
-[node name="BankLabel" type="Label" parent="Header/Rows"]
+[node name="BankLabel" type="Label" parent="Header/Rows" unique_id=836602151]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_colors/font_color = Color(0.72156864, 0.7882353, 0.38431373, 1)
 theme_override_font_sizes/font_size = 22
 
-[node name="Hints" type="PanelContainer" parent="."]
+[node name="Hints" type="PanelContainer" parent="." unique_id=941725035]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -117,12 +118,12 @@ mouse_filter = 2
 theme = ExtResource("5_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Row" type="HBoxContainer" parent="Hints"]
+[node name="Row" type="HBoxContainer" parent="Hints" unique_id=1479542953]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 28
 
-[node name="Move" type="HBoxContainer" parent="Hints/Row"]
+[node name="Move" type="HBoxContainer" parent="Hints/Row" unique_id=2121931086]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_prompt")
@@ -131,7 +132,7 @@ text = "MOVE"
 icon_size = 26.0
 label_type = &"HoloHint"
 
-[node name="Buy" type="HBoxContainer" parent="Hints/Row"]
+[node name="Buy" type="HBoxContainer" parent="Hints/Row" unique_id=1952528087]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_prompt")
@@ -140,7 +141,7 @@ text = "BUY"
 icon_size = 26.0
 label_type = &"HoloHint"
 
-[node name="Zoom" type="HBoxContainer" parent="Hints/Row"]
+[node name="Zoom" type="HBoxContainer" parent="Hints/Row" unique_id=962246581]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("6_prompt")
@@ -149,37 +150,36 @@ text = "ZOOM"
 icon_size = 26.0
 label_type = &"HoloHint"
 
-[node name="WarpButton" type="Button" parent="Hints/Row"]
+[node name="WarpButton" type="Button" parent="Hints/Row" unique_id=2121409295]
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.3, 0.8, 1)
+theme_override_colors/font_color = Color(0.6901961, 0.13333334, 0.7647059, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
 theme_override_constants/icon_max_width = 26
+theme_override_font_sizes/font_size = 18
 text = " WARP IN >>"
 flat = true
 
-[node name="WarpIcon" type="Node" parent="Hints/Row/WarpButton" node_paths=PackedStringArray("button")]
+[node name="WarpIcon" type="Node" parent="Hints/Row/WarpButton" unique_id=1904326695 node_paths=PackedStringArray("button")]
 script = ExtResource("7_button_icon")
 button = NodePath("..")
 actions = Array[StringName]([&"warp_out"])
 
-[node name="WarpArrow" type="Label" parent="Hints/Row/WarpButton"]
+[node name="WarpArrow" type="Label" parent="Hints/Row/WarpButton" unique_id=1905493610]
 visible = false
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"HoloMagenta"
 theme_override_font_sizes/font_size = 30
 text = "▼"
 horizontal_alignment = 1
 
-[node name="BuyTag" type="VBoxContainer" parent="."]
+[node name="BuyTag" type="VBoxContainer" parent="." unique_id=728091553]
 visible = false
 mouse_filter = 2
 theme = ExtResource("5_theme")
 theme_override_constants/separation = 0
 
-[node name="Prompt" type="HBoxContainer" parent="BuyTag"]
+[node name="Prompt" type="HBoxContainer" parent="BuyTag" unique_id=1138495219]
 layout_mode = 2
 mouse_filter = 2
 alignment = 1
@@ -189,15 +189,14 @@ text = "BUY"
 icon_size = 28.0
 label_type = &"HoloGold"
 
-[node name="Arrow" type="Label" parent="BuyTag"]
+[node name="Arrow" type="Label" parent="BuyTag" unique_id=1176200918]
 layout_mode = 2
-mouse_filter = 2
 theme_type_variation = &"HoloMagenta"
 theme_override_font_sizes/font_size = 26
 text = "▼"
 horizontal_alignment = 1
 
-[node name="ShopGuide" type="Node" parent="." node_paths=PackedStringArray("shop", "buy_tag", "buy_hint", "warp_arrow", "buy_tag_bounce", "buy_hint_pulse", "warp_pulse", "warp_arrow_bounce")]
+[node name="ShopGuide" type="Node" parent="." unique_id=1597451791 node_paths=PackedStringArray("shop", "buy_tag", "buy_hint", "warp_arrow", "buy_tag_bounce", "buy_hint_pulse", "warp_pulse", "warp_arrow_bounce")]
 script = ExtResource("8_guide")
 shop = NodePath("..")
 buy_tag = NodePath("../BuyTag")
@@ -208,29 +207,29 @@ buy_hint_pulse = NodePath("BuyHintPulse")
 warp_pulse = NodePath("WarpPulse")
 warp_arrow_bounce = NodePath("WarpArrowBounce")
 
-[node name="BuyTagBounce" type="Node" parent="ShopGuide" node_paths=PackedStringArray("target")]
+[node name="BuyTagBounce" type="Node" parent="ShopGuide" unique_id=1656181784 node_paths=PackedStringArray("target")]
 script = ExtResource("9_bounce")
 target = NodePath("../../BuyTag")
 active = false
 
-[node name="BuyHintPulse" type="Node" parent="ShopGuide" node_paths=PackedStringArray("target")]
+[node name="BuyHintPulse" type="Node" parent="ShopGuide" unique_id=526867391 node_paths=PackedStringArray("target")]
 script = ExtResource("10_pulse")
 target = NodePath("../../Hints/Row/Buy")
 brightness = 1.8
 active = false
 
-[node name="WarpPulse" type="Node" parent="ShopGuide" node_paths=PackedStringArray("target")]
+[node name="WarpPulse" type="Node" parent="ShopGuide" unique_id=1397985215 node_paths=PackedStringArray("target")]
 script = ExtResource("10_pulse")
 target = NodePath("../../Hints/Row/WarpButton")
 brightness = 1.8
 active = false
 
-[node name="WarpArrowBounce" type="Node" parent="ShopGuide" node_paths=PackedStringArray("target")]
+[node name="WarpArrowBounce" type="Node" parent="ShopGuide" unique_id=1830188684 node_paths=PackedStringArray("target")]
 script = ExtResource("9_bounce")
 target = NodePath("../../Hints/Row/WarpButton/WarpArrow")
 active = false
 
-[node name="Scanlines" type="ColorRect" parent="."]
+[node name="Scanlines" type="ColorRect" parent="." unique_id=1087548048]
 material = SubResource("ShaderMaterial_scanlines")
 anchors_preset = 15
 anchor_right = 1.0
@@ -239,6 +238,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MenuSound" type="Node" parent="." node_paths=PackedStringArray("menu")]
+[node name="MenuSound" type="Node" parent="." unique_id=1032429222 node_paths=PackedStringArray("menu")]
 script = ExtResource("11_menu_sound")
 menu = NodePath("..")

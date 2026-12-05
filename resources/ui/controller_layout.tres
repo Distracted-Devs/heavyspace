@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="ControllerLayout" format=3]
+[gd_resource type="Resource" script_class="ControllerLayout" format=3 uid="uid://jq7pbq50f3qc"]
 
-[ext_resource type="Script" path="res://scripts/ui/controller_layout.gd" id="1_layout"]
+[ext_resource type="Script" uid="uid://7k4bb2m5e7sy" path="res://scripts/ui/controller_layout.gd" id="1_layout"]
 
 [resource]
 script = ExtResource("1_layout")
 picture = "res://resources/input_textures/controller_layout.svg"
+shown_line_colour = "fill:#0093d6"
 slot_names = PackedStringArray("lt", "lb", "view", "dpad_up", "dpad_right", "dpad_left", "dpad_down", "ls", "rt", "rb", "menu", "y", "x", "b", "a", "rs")
 slot_on_right = Array[bool]([false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true])
 slot_heights = PackedFloat32Array(0.0759, 0.1838, 0.3136, 0.3775, 0.4461, 0.5133, 0.5792, 0.779, 0.0759, 0.1838, 0.3136, 0.3775, 0.4461, 0.5133, 0.5792, 0.779)

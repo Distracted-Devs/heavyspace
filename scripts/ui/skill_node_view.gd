@@ -10,7 +10,7 @@ enum State {
 
 const BORDER_WIDTH := 2
 const FOCUS_WIDTH := 3
-const GLOW_SIZE := 16
+const GLOW_SIZE := 0
 const CONTENT_MARGIN := 14.0
 const COUNT_FONT_SIZE := 18
 const COUNT_GAP := 6.0

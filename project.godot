@@ -33,6 +33,10 @@ Music="*res://scripts/audio/music_player.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+export/convert_text_resources_to_binary=false
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
@@ -195,7 +199,3 @@ clock_time={
 "type": "float",
 "value": 0.0
 }
-
-[editor]
-
-export/convert_text_resources_to_binary=false

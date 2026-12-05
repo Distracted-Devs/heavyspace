@@ -1,38 +1,42 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://88kqls2wlt5i"]
 
-[ext_resource type="Script" path="res://scripts/ui/fuel_gauge.gd" id="1_gauge"]
-[ext_resource type="Shader" path="res://resources/shaders/holo_scanlines.gdshader" id="2_scanlines"]
+[ext_resource type="Script" uid="uid://dmlw38yismlq4" path="res://scripts/ui/fuel_gauge.gd" id="1_gauge"]
+[ext_resource type="Shader" uid="uid://dqyadmh5fq7r8" path="res://resources/shaders/holo_scanlines.gdshader" id="2_scanlines"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 draw_center = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scanlines"]
 shader = ExtResource("2_scanlines")
+shader_parameter/tint = Color(0.3, 0.9, 1, 0.05)
 
-[node name="FuelGauge" type="CanvasLayer" node_paths=PackedStringArray("panel", "title", "bar")]
+[node name="FuelGauge" type="CanvasLayer" unique_id=2048030871 node_paths=PackedStringArray("panel", "title", "bar")]
 script = ExtResource("1_gauge")
 panel = NodePath("Panel")
 title = NodePath("Panel/Rows/Title")
 bar = NodePath("Panel/Rows/Bar")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=309231922]
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Rows" type="VBoxContainer" parent="Panel"]
+[node name="Rows" type="VBoxContainer" parent="Panel" unique_id=931549204]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Title" type="Label" parent="Panel/Rows"]
-theme_override_colors/font_color = Color(0.3, 0.9, 1, 0.8)
+[node name="Title" type="Label" parent="Panel/Rows" unique_id=1402768147]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.5764706, 0.8392157, 1)
 text = "BOOST"
 
-[node name="Bar" type="Control" parent="Panel/Rows"]
+[node name="Bar" type="Control" parent="Panel/Rows" unique_id=1635991941]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Scanlines" type="ColorRect" parent="Panel/Rows/Bar"]
+[node name="Scanlines" type="ColorRect" parent="Panel/Rows/Bar" unique_id=412347515]
 material = SubResource("ShaderMaterial_scanlines")
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
