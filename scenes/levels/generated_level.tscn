@@ -40,6 +40,7 @@
 [ext_resource type="AudioStream" uid="uid://bq2gjaeanmrxj" path="res://resources/audio/sfx/warp/warp_out_01.wav" id="51_warp_out"]
 [ext_resource type="Script" uid="uid://btbwd4ub1aliy" path="res://scripts/effects/motion_lines_effect.gd" id="52_motion_lines"]
 [ext_resource type="Script" uid="uid://cm7b8mhcivefa" path="res://scripts/effects/warp_distortion_effect.gd" id="53_warp_distortion"]
+[ext_resource type="Script" uid="uid://ckke5o0lb16n5" path="res://scripts/effects/chromatic_aberration_effect.gd" id="54_chromatic_aberration"]
 
 [node name="GeneratedLevel" type="Node3D" unique_id=1472244937]
 
@@ -49,9 +50,6 @@
 warp_effect = NodePath("../../WarpEffect")
 
 [node name="CameraFollowEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
-warp_effect = NodePath("../../WarpEffect")
-
-[node name="SpeedLinesEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
 warp_effect = NodePath("../../WarpEffect")
 
 [node name="PickupComponent" parent="Player" node_paths=PackedStringArray("pool")]
@@ -229,6 +227,13 @@ warp_effect = NodePath("../WarpEffect")
 camera = NodePath("../Player/CameraComponent/Camera3D")
 focus = NodePath("../Player/Mesh")
 
+[node name="ChromaticAberrationEffect" type="CanvasLayer" parent="." unique_id=1530000054 node_paths=PackedStringArray("warp_effect", "camera", "focus")]
+script = ExtResource("54_chromatic_aberration")
+warp_effect = NodePath("../WarpEffect")
+camera = NodePath("../Player/CameraComponent/Camera3D")
+focus = NodePath("../Player/Mesh")
+max_amount = 0.25
+
 [node name="WarpRumble" type="Node" parent="." unique_id=1530000019 node_paths=PackedStringArray("warp_effect")]
 script = ExtResource("43_warp_rumble")
 warp_effect = NodePath("../WarpEffect")
@@ -251,4 +256,3 @@ lose_controller = NodePath("../LoseController")
 [node name="ShopJuice" type="Node" parent="." unique_id=1530000023 node_paths=PackedStringArray("shop")]
 script = ExtResource("47_shop_juice")
 shop = NodePath("../ShopOverlay")
-

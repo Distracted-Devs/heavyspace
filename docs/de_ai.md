@@ -34,11 +34,11 @@ input icons.
 - [x] **Orbit lines**
 
 ## Visual effects
-- [ ] **Warp in and out**
-- [ ] **Speed lines**
-- [ ] **Space dust**
-- [ ] **Radial blur**
-- [ ] **Pickups**: absorb and squash, grow-in, pulse
+- [x] **Warp in and out**
+- [x] **Speed lines**
+- [x] **Space dust**
+- [x] **Radial blur**
+- [x] **Pickups**: absorb and squash, grow-in, pulse
 
 ## Outside the game window
 - [x] **App icon**: `icon.svg` is still the default Godot icon

@@ -21,9 +21,12 @@ drawing short dashes on radial lines streaming out from a centre.
   dashes moving outward at `speed_scale` (16), about 2% of cells lit. They
   show only during the warp, fade with the warp intensity, are centred on
   the ship on screen and use the speed lines' colour (0.8, 0.9, 1.0).
-- The boost keeps its radial blur. The warp no longer blurs, and its
-  chromatic aberration is off in the level (`warp_aberration` 0) until the
-  distortion works, to be layered back on after.
+- The boost keeps its radial blur. The warp no longer blurs, and the radial
+  blur's warp aberration is off in the level (`warp_aberration` 0).
+- Chromatic aberration is a separate post-process effect, layered on top of
+  the whole warp (distortion and motion lines) and easing with the warp.
+- The 3D speed lines don't react to the warp: the motion lines replace
+  them there.
 - The warp's fade to black starts later (`fade_start` 0.8), so the
   distortion isn't hidden under it.
 
@@ -69,6 +72,24 @@ Agreed with the user on 2026-12-05.
   were while the focus is behind the camera.
 - Invariant: `opacity` in [0, `max_alpha`].
 
+### ChromaticAberrationEffect (`scripts/effects/chromatic_aberration_effect.gd`)
+- A `CanvasLayer` under the HUD (layer −1) with a `BackBufferCopy` of the
+  viewport and then a full-screen `rect` running
+  `resources/shaders/chromatic_aberration.gdshader`: red sampled outward and
+  blue inward from a centre by `(uv − centre) × amount`, green unmoved. The
+  rect ignores the mouse and starts hidden. In the level it comes last,
+  after `MotionLinesEffect`, so it splits the whole warp frame.
+- Exports `warp_effect: WarpEffect`, `camera: Camera3D` and `focus: Node3D`
+  (the ship's mesh) (Components); `max_amount ≥ 0` (0.015) (Aberration). A
+  bad value is reported and ignored.
+- `update()` (each frame) requires the three components. `amount` is
+  `max_amount ×` the warp intensity, so a warp in eases from full to 0 and a
+  warp out from 0 to full.
+- The rect shows only while `amount > 0`, and the shader's `amount` matches
+  the effect's. The split is centred on the focus on screen, kept where it
+  was while the focus is behind the camera.
+- Invariant: `amount` in [0, `max_amount`].
+
 ### RadialBlurEffect (changed, see [game feel](17_game_feel.md))
 - `warp_blur` is removed: `strength` is the boost blur alone. The warp
   still sets `aberration` (`warp_aberration ×` the intensity).
@@ -103,3 +124,18 @@ The steps, each with a **Done:** line. Ticked (✅) when done.
 - `README.md` credits HalconVengador for the gaussian warp shader and
   Haizlbliek for the motion lines shader.
 - **Done:** both credits are in the README.
+
+### 24.5 Warp chromatic aberration ✅
+- `resources/shaders/chromatic_aberration.gdshader` and
+  `scripts/effects/chromatic_aberration_effect.gd`, in the level after
+  `MotionLinesEffect`.
+- **Done:** `tests/effects/test_chromatic_aberration_effect.gd` checks it's
+  hidden without a warp, eases with the warp in both directions, is centred
+  on the focus, keeps `amount` within bounds, and reports missing
+  components and bad settings.
+
+### 24.6 No speed lines on the warp ✅
+- The level's `SpeedLinesEffect` loses its `warp_effect`, so the 3D speed
+  lines don't stream on the warp (the ship is frozen on a warp out, so
+  they're hidden).
+- **Done:** the level has no `warp_effect` on `SpeedLinesEffect`.
