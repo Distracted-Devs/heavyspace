@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bv2x3pbdrtvl" path="res://scripts/ui/shop_overlay.gd" id="1_shop"]
 [ext_resource type="Script" uid="uid://78amnkmk0gt5" path="res://scripts/ui/shop_camera.gd" id="2_camera"]
 [ext_resource type="Environment" uid="uid://b3iv14golu1xx" path="res://resources/environments/space.tres" id="3_space"]
-[ext_resource type="Shader" uid="uid://dqyadmh5fq7r8" path="res://resources/shaders/holo_scanlines.gdshader" id="4_scanlines"]
 [ext_resource type="Theme" uid="uid://bgei2k013omi7" path="res://resources/ui/holo_theme.tres" id="5_theme"]
 [ext_resource type="Script" uid="uid://dd1sjh1gysy1l" path="res://scripts/ui/input_prompt.gd" id="6_prompt"]
 [ext_resource type="Script" uid="uid://dagiunm2tfg4q" path="res://scripts/ui/button_prompt_icon.gd" id="7_button_icon"]
@@ -23,10 +22,6 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.3, 0.9, 1, 0.6)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_scanlines"]
-shader = ExtResource("4_scanlines")
-shader_parameter/tint = Color(0.3, 0.9, 1, 0.05)
 
 [node name="ShopOverlay" type="CanvasLayer" unique_id=376938818 node_paths=PackedStringArray("camera", "view", "tree_area", "level_label", "bank_label", "warp_button", "sky_camera")]
 process_mode = 3
@@ -228,15 +223,6 @@ active = false
 script = ExtResource("9_bounce")
 target = NodePath("../../Hints/Row/WarpButton/WarpArrow")
 active = false
-
-[node name="Scanlines" type="ColorRect" parent="." unique_id=1087548048]
-material = SubResource("ShaderMaterial_scanlines")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="MenuSound" type="Node" parent="." unique_id=1032429222 node_paths=PackedStringArray("menu")]
 script = ExtResource("11_menu_sound")
