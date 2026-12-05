@@ -152,21 +152,13 @@ theme_override_colors/font_color = Color(0.6901961, 0.13333334, 0.7647059, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/icon_max_width = 26
 theme_override_font_sizes/font_size = 18
-text = " >> WARP READY >>"
+text = " WARP READY"
 flat = true
 
 [node name="WarpIcon" type="Node" parent="Hints/Row/WarpButton" unique_id=1904326695 node_paths=PackedStringArray("button")]
 script = ExtResource("7_button_icon")
 button = NodePath("..")
 actions = Array[StringName]([&"warp_out"])
-
-[node name="WarpArrow" type="Label" parent="Hints/Row/WarpButton" unique_id=1905493610]
-visible = false
-layout_mode = 0
-theme_type_variation = &"HoloMagenta"
-theme_override_font_sizes/font_size = 30
-text = "▼"
-horizontal_alignment = 1
 
 [node name="BuyTag" type="VBoxContainer" parent="." unique_id=728091553]
 visible = false
@@ -191,16 +183,14 @@ theme_override_font_sizes/font_size = 26
 text = "▼"
 horizontal_alignment = 1
 
-[node name="ShopGuide" type="Node" parent="." unique_id=1597451791 node_paths=PackedStringArray("shop", "buy_tag", "buy_hint", "warp_arrow", "buy_tag_bounce", "buy_hint_pulse", "warp_pulse", "warp_arrow_bounce")]
+[node name="ShopGuide" type="Node" parent="." unique_id=1597451791 node_paths=PackedStringArray("shop", "buy_tag", "buy_hint", "buy_tag_bounce", "buy_hint_pulse", "warp_pulse")]
 script = ExtResource("8_guide")
 shop = NodePath("..")
 buy_tag = NodePath("../BuyTag")
 buy_hint = NodePath("../Hints/Row/Buy")
-warp_arrow = NodePath("../Hints/Row/WarpButton/WarpArrow")
 buy_tag_bounce = NodePath("BuyTagBounce")
 buy_hint_pulse = NodePath("BuyHintPulse")
 warp_pulse = NodePath("WarpPulse")
-warp_arrow_bounce = NodePath("WarpArrowBounce")
 
 [node name="BuyTagBounce" type="Node" parent="ShopGuide" unique_id=1656181784 node_paths=PackedStringArray("target")]
 script = ExtResource("9_bounce")
@@ -217,11 +207,6 @@ active = false
 script = ExtResource("10_pulse")
 target = NodePath("../../Hints/Row/WarpButton")
 brightness = 1.8
-active = false
-
-[node name="WarpArrowBounce" type="Node" parent="ShopGuide" unique_id=1830188684 node_paths=PackedStringArray("target")]
-script = ExtResource("9_bounce")
-target = NodePath("../../Hints/Row/WarpButton/WarpArrow")
 active = false
 
 [node name="MenuSound" type="Node" parent="." unique_id=1032429222 node_paths=PackedStringArray("menu")]

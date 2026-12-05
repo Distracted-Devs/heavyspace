@@ -96,7 +96,7 @@ func show_node(shown: SkillNode, progression: Progression) -> void:
 	text = node.title.to_upper() + TITLE_LIFT
 	footer.text = footer_text()
 	footer.add_theme_color_override("font_color", footer_colour())
-	tab.text = "LVL %d" % node.required_level
+	tab.text = "LVL %d" % (node.required_level + 1)
 	tab.add_theme_color_override("font_color", tab_colour())
 	_style()
 	slots.queue_redraw()
@@ -107,7 +107,7 @@ func footer_text() -> String:
 		State.MAXED:
 			return "MAXED"
 		State.LOCKED:
-			return "LOCKED | LVL %d" % node.required_level
+			return "LOCKED | LVL %d" % (node.required_level + 1)
 	return MassText.mkg(node.cost)
 
 

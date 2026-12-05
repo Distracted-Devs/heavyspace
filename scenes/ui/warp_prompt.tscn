@@ -33,13 +33,6 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Quota" type="Label" parent="Stack/Centre/Panel/Rows" unique_id=115670122]
-layout_mode = 2
-theme_type_variation = &"HoloGold"
-theme_override_font_sizes/font_size = 14
-text = "WARP READY"
-horizontal_alignment = 1
-
 [node name="Warp" type="HBoxContainer" parent="Stack/Centre/Panel/Rows" unique_id=936492480]
 layout_mode = 2
 mouse_filter = 2

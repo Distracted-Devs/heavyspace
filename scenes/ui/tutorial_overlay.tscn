@@ -5,30 +5,25 @@
 [ext_resource type="Script" path="res://scripts/ui/input_prompt.gd" id="4_prompt"]
 [ext_resource type="Script" path="res://scripts/tutorial/flight_training.gd" id="5_training"]
 [ext_resource type="Script" path="res://scripts/tutorial/training_step.gd" id="6_step"]
-[ext_resource type="Script" path="res://scripts/effects/bounce_effect.gd" id="7_bounce"]
 
 [sub_resource type="Resource" id="Step_pitch"]
 script = ExtResource("6_step")
 title = "MOVE UP/DOWN"
-hint = "tip the nose up and down"
 actions = Array[StringName]([&"pitch_down", &"pitch_up"])
 
 [sub_resource type="Resource" id="Step_yaw"]
 script = ExtResource("6_step")
 title = "MOVE LEFT/RIGHT"
-hint = "swing the nose left and right"
 actions = Array[StringName]([&"turn_left", &"turn_right"])
 
 [sub_resource type="Resource" id="Step_roll"]
 script = ExtResource("6_step")
 title = "SPIN LEFT/RIGHT"
-hint = "roll the ship over"
 actions = Array[StringName]([&"roll_left", &"roll_right"])
 
 [sub_resource type="Resource" id="Step_look"]
 script = ExtResource("6_step")
 title = "LOOK AROUND"
-hint = "look around with the camera"
 actions = Array[StringName]([&"look_up", &"look_down", &"look_left", &"look_right"])
 keyboard_fallback = "mouse_xy"
 counts_mouse_motion = true
@@ -36,10 +31,9 @@ counts_mouse_motion = true
 [sub_resource type="Resource" id="Step_boost"]
 script = ExtResource("6_step")
 title = "BOOST"
-hint = "fire the booster to fly forward"
 actions = Array[StringName]([&"back_thruster"])
 
-[node name="TutorialOverlay" type="CanvasLayer" node_paths=PackedStringArray("training", "panel", "header", "prompt", "hint", "bar", "cargo_arrow", "cargo_bounce")]
+[node name="TutorialOverlay" type="CanvasLayer" node_paths=PackedStringArray("training", "panel", "header", "prompt", "hint", "bar")]
 layer = 11
 script = ExtResource("1_overlay")
 training = NodePath("Training")
@@ -48,16 +42,6 @@ header = NodePath("Stack/Centre/Panel/Rows/Header")
 prompt = NodePath("Stack/Centre/Panel/Rows/Prompt")
 hint = NodePath("Stack/Centre/Panel/Rows/Hint")
 bar = NodePath("Stack/Centre/Panel/Rows/Bar")
-cargo_arrow = NodePath("CargoArrow")
-cargo_bounce = NodePath("CargoBounce")
-
-[node name="CargoArrow" type="Control" parent="."]
-visible = false
-custom_minimum_size = Vector2(220, 40)
-offset_right = 220.0
-offset_bottom = 40.0
-mouse_filter = 2
-theme = ExtResource("2_theme")
 
 [node name="Stack" type="VBoxContainer" parent="."]
 anchors_preset = 15
@@ -117,10 +101,3 @@ mouse_filter = 2
 [node name="Training" type="Node" parent="."]
 script = ExtResource("5_training")
 steps = Array[ExtResource("6_step")]([SubResource("Step_pitch"), SubResource("Step_yaw"), SubResource("Step_roll"), SubResource("Step_look"), SubResource("Step_boost")])
-
-[node name="CargoBounce" type="Node" parent="." node_paths=PackedStringArray("target")]
-script = ExtResource("7_bounce")
-target = NodePath("../CargoArrow")
-direction = Vector2(1, 0)
-distance = 10.0
-active = false

@@ -366,7 +366,7 @@ One node of the shop's tree: a focusable Button, 240 × 140.
 | `MAXED` | `MAXED` (gold) | gold | gold |
 
   - the text is the title in upper case; the tab reads `LV n` (the
-    required level)
+    required level plus one, so levels start at 1 on screen)
   - `slot_count == node.max_buys`, `filled == buys(node)`, and the count
     reads `filled/slot_count`
   - costs show whole numbers without decimals, else one decimal
@@ -431,7 +431,7 @@ Replaces the list of upgrade buttons with the skill tree.
   (Space, pad X) or the warp hint launches.
 - Pressing a view calls `progression.buy_node(node)`. On
   `progression.changed` every view and both labels refresh: `PILOT LV n`
-  and `BANK nMkg`.
+  (the player level plus one) and `BANK nMkg`.
 - Invariant while open: one view per node, in order, each showing its
   node's current state.
 - `launch()` requires the shop to be open. It unpauses, emits `launched`

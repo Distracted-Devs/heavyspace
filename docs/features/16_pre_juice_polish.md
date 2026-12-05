@@ -126,9 +126,9 @@ retuned.
 - **Tutorial, once per game session** (survives restarts and the shop),
   after the warp in, in a cyan holo panel at the bottom:
   1. Flight training, one control at a time: PITCH, YAW, ROLL, LOOK,
-     BOOST, each with its icons, a hint and a bar that fills while it's
-     held past 0.3. Mouse look fills by distance moved. "NICE!" then the
-     next step.
+     BOOST, each with its icons and a bar that fills while it's held
+     past 0.3. Mouse look fills by distance moved, then the next
+     step.
   2. Objective, `MINE YOUR QUOTA` / `FLY INTO BODIES SMALLER THAN YOU TO
      FILL YOUR TANKS`, with a pulsing magenta diamond on the nearest
      planet (or an arrow at the screen edge if it's off screen, with its
@@ -494,16 +494,16 @@ device tracking, and ring jitter is a general `Tier` rule.
 - Each frame (`refresh()`), it is visible exactly while
   `warp_controller.can_warp()`: the quota is met and the run isn't
   crashed, warping or warping in (so never in the shop).
-- It shows a magenta `HoloCallout` panel with `QUOTA MET` over an
-  `InputPrompt` for `warp_out` (`WARP OUT >>`, 40 px), and a
+- It shows a magenta `HoloCallout` panel holding an `InputPrompt` for
+  `warp_out` (`WARP OUT >>`, 40 px), and a
   `PulseEffect` pulses the panel. It ignores the mouse.
 
 ### ShopGuide (`scripts/ui/shop_guide.gd`)
 - A node in the shop scene that runs while the shop is open (the tree is
   paused). It requires `shop`, and exports the scene parts it drives: the
   `buy_tag` (an `InputPrompt` for `ui_accept`, `BUY`, over a `▼`), the
-  `buy_hint`, the `warp_arrow` (a `▼` on WARP IN) and their effects
-  (`buy_tag_bounce`, `buy_hint_pulse`, `warp_pulse`, `warp_arrow_bounce`),
+  `buy_hint` and their effects (`buy_tag_bounce`, `buy_hint_pulse`,
+  `warp_pulse`),
   plus `show_buy_tag` and `show_warp_in` (both on).
 - `refresh()` (each frame):
   - `buy_target()` is the first view whose node can be bought, but only
@@ -513,10 +513,9 @@ device tracking, and ring jitter is a general `Tier` rule.
     and the BUY hint pulses. Without one, the tag is hidden and both
     effects are off.
   - `is_highlighting_warp_in()` is true while the shop is open and no
-    node can be bought. Then WARP IN pulses and its arrow shows, centred
-    above it, bouncing. Otherwise the arrow is hidden and both are off.
+    node can be bought. Then WARP IN pulses; otherwise its pulse is off.
 - An effect is only switched when its state changes, so its time isn't
-  reset every frame. The tag and arrow ignore the mouse.
+  reset every frame. The tag ignores the mouse.
 
 ### TutorialProgress (`scripts/progression/tutorial_progress.gd`)
 - A RefCounted on `RunProgress` (`RunProgress.tutorial`), so it lasts the
@@ -529,7 +528,7 @@ device tracking, and ring jitter is a general `Tier` rule.
   is never done). `reset()` marks both not done.
 
 ### TrainingStep (`scripts/tutorial/training_step.gd`)
-- A Resource: `title`, `hint`, `actions` (any of them counts),
+- A Resource: `title`, `actions` (any of them counts),
   `keyboard_fallback` (an icon to show when the keyboard has no binding)
   and `counts_mouse_motion` (mouse movement fills it too, for look).
 
@@ -557,7 +556,7 @@ device tracking, and ring jitter is a general `Tier` rule.
 ### TutorialOverlay (`scripts/ui/tutorial_overlay.gd`, `scenes/ui/tutorial_overlay.tscn`)
 - A CanvasLayer (layer 11) in the level, in the holo theme. It requires
   `player`, `lose_controller` and `warp_controller`; the `warp_effect`
-  and `cargo_panel` are optional. Exports `objective_linger` (≥ 0, 3 s)
+  is optional. Exports `objective_linger` (≥ 0, 3 s)
   and `every_run` (off; on resets the session's tutorial first). `tutorial`
   defaults to `RunProgress.tutorial`. Its `FlightTraining` child holds the
   course: PITCH, YAW, ROLL, LOOK (mouse motion counts, `mouse_xy` on the
@@ -566,16 +565,15 @@ device tracking, and ring jitter is a general `Tier` rule.
   one playing), then `begin()` follows `tutorial.next_part()`:
   - `CONTROLS`: the training starts. Each step shows
     `// FLIGHT TRAINING n/N`, an `InputPrompt` of its actions titled with
-    its title, its hint in capitals and a bar of its progress; a
-    completed step shows `NICE!`. When the training finishes, the
-    controls are marked done and the objective starts.
+    its title and a bar of its progress, with the hint line hidden. When
+    the training finishes, the controls are marked done and the objective
+    starts, showing the hint line again.
   - `OBJECTIVE`: `// OBJECTIVE`, `MINE YOUR QUOTA`, `FLY INTO BODIES
-    SMALLER THAN YOU TO FILL YOUR TANKS`. While mining, an arrow points
-    at the `cargo_panel` (`YOUR QUOTA`). After the first pickup (cargo
-    above 0): `NICE! KEEP MINING` / `FILL EVERY TANK, THEN WARP OUT`, the
-    arrow off, and after `objective_linger` the objective is marked done.
+    SMALLER THAN YOU TO FILL YOUR TANKS`. After the first pickup (cargo
+    above 0): `NICE! KEEP MINING` / `FILL EVERY TANK, THEN WARP OUT`, and
+    after `objective_linger` the objective is marked done.
   - `NONE` or afterwards: `DONE`, nothing shown.
-- The panel and arrow fade in while the phase is `CONTROLS` or
+- The panel fades in while the phase is `CONTROLS` or
   `OBJECTIVE` and the run isn't crashed or warping, and fade out
   otherwise. It ignores the mouse and pauses with the game.
 
@@ -735,13 +733,15 @@ The rewrite's steps, each with a **Done:** line. Ticked (✅) when done.
   buyable node until anything's bought, and WARP IN highlighted while
   nothing can be bought.
 - **Done:** `tests/ui/test_shop_guide.gd` checks both rules.
+- The arrow over WARP IN was removed later at the user's request; the
+  pulse stays.
 
 ### 5.40 Tutorial progress ✅
 - `TutorialProgress` on `RunProgress`: which parts are done this session.
 - **Done:** its test passes.
 
 ### 5.41 Flight training ✅
-- `TrainingStep` resource (title, hint, actions, mouse) and
+- `TrainingStep` resource (title, actions, mouse) and
   `FlightTraining` (`scripts/tutorial/flight_training.gd`): the steps in
   order, each done once held long enough.
 - **Done:** `tests/tutorial/test_flight_training.gd` checks the hold, the
@@ -753,7 +753,7 @@ The rewrite's steps, each with a **Done:** line. Ticked (✅) when done.
 - **Done:** `tests/ui/test_target_marker.gd` checks on screen, off screen
   and behind the camera.
 - Removed later at the user's request, with the tutorial's planet
-  marker; the cargo arrow stays.
+  marker. The cargo arrow was removed later too.
 
 ### 5.43 Tutorial overlay ✅
 - `TutorialOverlay` (`scenes/ui/tutorial_overlay.tscn`): training, then

@@ -60,18 +60,11 @@ func test_training_shows_each_step() -> void:
 	_build()
 	_warp_in()
 	assert_eq(Array(_overlay.prompt.actions), [&"pitch_down", &"pitch_up"])
+	assert_false(_overlay.hint.visible, "training steps show no hint")
 	_overlay.training.step_started.emit(3)
 	var look: TrainingStep = _overlay.training.steps[3]
 	assert_eq(Array(_overlay.prompt.actions), Array(look.actions))
 	assert_eq(_overlay.prompt.keyboard_fallback, "mouse_xy")
-
-
-func test_a_completed_step_changes_the_hint() -> void:
-	_build()
-	_warp_in()
-	var during := _overlay.hint.text
-	_overlay.training.step_completed.emit(0)
-	assert_ne(_overlay.hint.text, during)
 
 
 func test_the_games_course() -> void:
@@ -98,8 +91,7 @@ func test_finishing_training_moves_on_to_the_objective() -> void:
 	_overlay.training.finished.emit()
 	assert_true(_tutorial.is_done(Part.CONTROLS))
 	assert_eq(_overlay.phase, Phase.OBJECTIVE)
-	_overlay.refresh(0.0)
-	assert_true(_overlay.cargo_arrow.visible)
+	assert_true(_overlay.hint.visible, "the objective explains itself")
 
 
 func test_a_session_past_the_controls_starts_at_the_objective() -> void:
@@ -117,7 +109,6 @@ func test_the_first_pickup_ends_the_objective_after_a_while() -> void:
 	_player().cargo.add(0.5)
 	_overlay.refresh(0.0)
 	assert_ne(_prompt_text(), objective, "it praises the first pickup")
-	assert_false(_overlay.cargo_arrow.visible)
 	_overlay.refresh(_overlay.objective_linger + 0.1)
 	assert_true(_tutorial.is_done(Part.OBJECTIVE))
 	assert_eq(_overlay.phase, Phase.DONE)

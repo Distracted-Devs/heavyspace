@@ -45,6 +45,18 @@
 
 [node name="Player" parent="." unique_id=976860773 instance=ExtResource("1_player")]
 
+[node name="ThrustEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
+warp_effect = NodePath("../../WarpEffect")
+
+[node name="CameraFollowEffect" parent="Player" node_paths=PackedStringArray("warp_effect")]
+warp_effect = NodePath("../../WarpEffect")
+
+[node name="PickupComponent" parent="Player" node_paths=PackedStringArray("pool")]
+pool = NodePath("../../LiveBodyPool")
+
+[node name="PassThroughComponent" parent="Player" node_paths=PackedStringArray("pool")]
+pool = NodePath("../../LiveBodyPool")
+
 [node name="Clock" type="Node" parent="." unique_id=2030729022]
 script = ExtResource("2_clock")
 running = false
@@ -171,13 +183,11 @@ below = NodePath("../FuelGauge/Panel")
 [node name="WarpPrompt" parent="." unique_id=1530000014 node_paths=PackedStringArray("warp_controller") instance=ExtResource("33_warp_prompt")]
 warp_controller = NodePath("../WarpController")
 
-[node name="TutorialOverlay" parent="." unique_id=1530000015 node_paths=PackedStringArray("player", "lose_controller", "warp_controller", "warp_effect", "cargo_panel") instance=ExtResource("34_tutorial")]
+[node name="TutorialOverlay" parent="." unique_id=1530000015 node_paths=PackedStringArray("player", "lose_controller", "warp_controller", "warp_effect") instance=ExtResource("34_tutorial")]
 player = NodePath("../Player")
 lose_controller = NodePath("../LoseController")
 warp_controller = NodePath("../WarpController")
 warp_effect = NodePath("../WarpEffect")
-cargo_panel = NodePath("../CargoGauge/Panel")
-arrow_colour = Color(0.72156864, 0.7882353, 0.38431373, 1)
 bar_colour = Color(0.6901961, 0.13333334, 0.7647059, 1)
 done_colour = Color(0.72156864, 0.7882353, 0.38431373, 1)
 
@@ -237,5 +247,3 @@ lose_controller = NodePath("../LoseController")
 [node name="ShopJuice" type="Node" parent="." unique_id=1530000023 node_paths=PackedStringArray("shop")]
 script = ExtResource("47_shop_juice")
 shop = NodePath("../ShopOverlay")
-
-[connection signal="went_back" from="PauseMenu" to="PauseMenu/MenuSound" method="went_back"]

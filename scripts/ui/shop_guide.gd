@@ -2,17 +2,14 @@ class_name ShopGuide
 extends Node
 
 const TAG_GAP := 4.0
-const ARROW_GAP := 6.0
 
 @export_group("Components")
 @export var shop: ShopOverlay
 @export var buy_tag: Control
 @export var buy_hint: Control
-@export var warp_arrow: Control
 @export var buy_tag_bounce: BounceEffect
 @export var buy_hint_pulse: PulseEffect
 @export var warp_pulse: PulseEffect
-@export var warp_arrow_bounce: BounceEffect
 
 @export_group("Guide")
 @export var show_buy_tag := true
@@ -66,17 +63,7 @@ func _show_buy_tag() -> void:
 
 
 func _show_warp_in() -> void:
-	warp_arrow.visible = _highlighting_warp_in
 	_switch(warp_pulse, _highlighting_warp_in)
-	_switch(warp_arrow_bounce, _highlighting_warp_in)
-	if not _highlighting_warp_in:
-		return
-	var button := warp_arrow.get_parent() as Control
-	warp_arrow.size = warp_arrow.get_combined_minimum_size()
-	warp_arrow_bounce.base_position = Vector2(
-		(button.size.x - warp_arrow.size.x) * 0.5,
-		-warp_arrow.size.y - ARROW_GAP,
-	)
 
 
 func _switch(effect: Node, on: bool) -> void:

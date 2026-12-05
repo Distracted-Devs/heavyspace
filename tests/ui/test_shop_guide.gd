@@ -44,7 +44,6 @@ func test_a_closed_shop_highlights_nothing() -> void:
 	assert_null(_guide.buy_target())
 	assert_false(_guide.is_highlighting_warp_in())
 	assert_false(_guide.buy_tag.visible)
-	assert_false(_guide.warp_arrow.visible)
 
 
 func test_the_first_buy_is_pointed_at() -> void:
@@ -86,9 +85,7 @@ func test_warp_in_is_highlighted_when_nothing_can_be_bought() -> void:
 	_guide.refresh()
 	assert_null(_first_buyable())
 	assert_true(_guide.is_highlighting_warp_in())
-	assert_true(_guide.warp_arrow.visible)
 	assert_true(_guide.warp_pulse.active)
-	assert_true(_guide.warp_arrow_bounce.active)
 	assert_null(_guide.buy_target())
 
 
@@ -97,7 +94,6 @@ func test_warp_in_is_not_highlighted_while_something_can_be_bought() -> void:
 	_shop.open()
 	_guide.refresh()
 	assert_false(_guide.is_highlighting_warp_in())
-	assert_false(_guide.warp_arrow.visible)
 	assert_false(_guide.warp_pulse.active)
 
 
@@ -120,4 +116,3 @@ func test_switching_either_off_hides_it() -> void:
 	_shop.open()
 	_guide.refresh()
 	assert_false(_guide.is_highlighting_warp_in())
-	assert_false(_guide.warp_arrow.visible)
