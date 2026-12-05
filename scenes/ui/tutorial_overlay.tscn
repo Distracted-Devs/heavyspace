@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/ui/tutorial_overlay.gd" id="1_overlay"]
 [ext_resource type="Theme" path="res://resources/ui/holo_theme.tres" id="2_theme"]
-[ext_resource type="Script" path="res://scripts/ui/target_marker.gd" id="3_marker"]
 [ext_resource type="Script" path="res://scripts/ui/input_prompt.gd" id="4_prompt"]
 [ext_resource type="Script" path="res://scripts/tutorial/flight_training.gd" id="5_training"]
 [ext_resource type="Script" path="res://scripts/tutorial/training_step.gd" id="6_step"]
@@ -40,7 +39,7 @@ title = "BOOST"
 hint = "fire the booster to fly forward"
 actions = Array[StringName]([&"back_thruster"])
 
-[node name="TutorialOverlay" type="CanvasLayer" node_paths=PackedStringArray("training", "panel", "header", "prompt", "hint", "bar", "planet_marker", "cargo_arrow", "cargo_bounce")]
+[node name="TutorialOverlay" type="CanvasLayer" node_paths=PackedStringArray("training", "panel", "header", "prompt", "hint", "bar", "cargo_arrow", "cargo_bounce")]
 layer = 11
 script = ExtResource("1_overlay")
 training = NodePath("Training")
@@ -49,19 +48,8 @@ header = NodePath("Stack/Centre/Panel/Rows/Header")
 prompt = NodePath("Stack/Centre/Panel/Rows/Prompt")
 hint = NodePath("Stack/Centre/Panel/Rows/Hint")
 bar = NodePath("Stack/Centre/Panel/Rows/Bar")
-planet_marker = NodePath("PlanetMarker")
 cargo_arrow = NodePath("CargoArrow")
 cargo_bounce = NodePath("CargoBounce")
-
-[node name="PlanetMarker" type="Control" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme = ExtResource("2_theme")
-script = ExtResource("3_marker")
 
 [node name="CargoArrow" type="Control" parent="."]
 visible = false

@@ -29,8 +29,7 @@ input icons.
 - [x] **Fuel gauge**, including the "LOW FUEL" flash
 - [x] **Cargo gauge**
 - [x] **Minimap** and its grid shader
-- [x] **Target marker**
-- [ ] **Mass text**: the floating numbers
+- [x] **Mass text**: the floating numbers
 - [x] **Path predictor**: the trajectory line
 - [x] **Orbit lines**
 
@@ -42,7 +41,7 @@ input icons.
 - [ ] **Pickups**: absorb and squash, grow-in, pulse
 
 ## Outside the game window
-- [ ] **App icon**: `icon.svg` is still the default Godot icon
+- [x] **App icon**: `icon.svg` is still the default Godot icon
 - [ ] **Text**: menu wording, tutorial lines, and skill names and
   descriptions (`resources/progression/skill_tree.tres`,
   `resources/progression/effects/*.tres`)

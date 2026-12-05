@@ -13,7 +13,6 @@ const ARROW_GAP := 10.0
 
 @export_group("Components")
 @export var player: Player
-@export var streamer: HierarchyStreamer
 @export var lose_controller: LoseController
 @export var warp_controller: WarpController
 @export var warp_effect: WarpEffect
@@ -26,7 +25,6 @@ const ARROW_GAP := 10.0
 @export var prompt: InputPrompt
 @export var hint: Label
 @export var bar: Control
-@export var planet_marker: TargetMarker
 @export var cargo_arrow: Control
 @export var cargo_bounce: BounceEffect
 
@@ -37,12 +35,6 @@ const ARROW_GAP := 10.0
 		if not Contract.require(value >= 0.0, message):
 			return
 		objective_linger = value
-@export_range(0.0, 5000.0, 10.0, "or_greater") var arrived_distance := 150.0:
-	set(value):
-		var message := "arrived_distance must not be negative"
-		if not Contract.require(value >= 0.0, message):
-			return
-		arrived_distance = value
 @export var every_run := false
 @export_range(0.1, 20.0, 0.1) var fade_speed := 4.0
 @export var arrow_colour := Color(1.0, 0.88, 0.3)
@@ -65,15 +57,11 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_show(0.0)
 	cargo_arrow.visible = false
-	planet_marker.has_target = false
 	bar.draw.connect(_draw_bar)
 	cargo_arrow.draw.connect(_draw_cargo_arrow)
 	if not Contract.require(
-		(
-			player != null and streamer != null
-			and lose_controller != null and warp_controller != null
-		),
-		"player, streamer, lose_controller and warp_controller must be set",
+		player != null and lose_controller != null and warp_controller != null,
+		"player, lose_controller and warp_controller must be set",
 	):
 		return
 	training.step_started.connect(_on_step_started)
@@ -117,10 +105,7 @@ func refresh(delta: float) -> void:
 
 func _on_step_started(index: int) -> void:
 	var step := training.steps[index]
-	header.text = "FLIGHT TRAINING %d/%d" % [
-		index + 1,
-		training.steps.size(),
-	]
+	header.text = "FLIGHT TRAINING %d/%d" % [index + 1, training.steps.size()]
 	prompt.keyboard_fallback = step.keyboard_fallback
 	prompt.actions = step.actions
 	prompt.text = step.title
@@ -156,24 +141,16 @@ func _advance_objective(delta: float) -> void:
 		prompt.text = "NICE! KEEP MINING"
 		_say("FILL EVERY TANK, THEN WARP OUT", &"HoloGold")
 	if _mining:
-		_aim_markers()
+		_point_at_cargo()
 	else:
-		_hide_markers()
+		_hide_cargo_arrow()
 		_linger -= delta
 		if _linger <= 0.0:
 			tutorial.finish(TutorialProgress.Part.OBJECTIVE)
 			phase = Phase.DONE
 
 
-func _aim_markers() -> void:
-	var planet := _nearest_planet()
-	if not planet.is_empty():
-		var centre: Vector3 = planet[0]
-		var radius: float = planet[1]
-		var surface := player.global_position.distance_to(centre) - radius
-		planet_marker.target = centre
-		planet_marker.text = "PLANET %dm" % int(surface)
-		planet_marker.has_target = surface >= arrived_distance
+func _point_at_cargo() -> void:
 	cargo_arrow.visible = cargo_panel != null
 	if cargo_panel != null:
 		var rect := cargo_panel.get_global_rect()
@@ -185,28 +162,10 @@ func _aim_markers() -> void:
 		cargo_bounce.active = true
 
 
-func _hide_markers() -> void:
-	planet_marker.has_target = false
+func _hide_cargo_arrow() -> void:
 	cargo_arrow.visible = false
 	if cargo_bounce.active:
 		cargo_bounce.active = false
-
-
-func _nearest_planet() -> Array:
-	var systems := streamer.renderer_for(PackedInt32Array())
-	if systems == null or systems.count() == 0:
-		return []
-	var time := streamer.clock.time if streamer.clock != null else 0.0
-	var positions := systems.child_positions(time)
-	var from := player.global_position
-	var nearest := 0
-	for index in positions.size():
-		if (
-			from.distance_squared_to(positions[index])
-			< from.distance_squared_to(positions[nearest])
-		):
-			nearest = index
-	return [positions[nearest], systems.layout.radius[nearest]]
 
 
 func _say(text: String, look: StringName) -> void:
@@ -216,7 +175,6 @@ func _say(text: String, look: StringName) -> void:
 
 func _show(alpha: float) -> void:
 	panel.modulate.a = alpha
-	planet_marker.modulate.a = alpha
 	cargo_arrow.modulate.a = alpha
 
 

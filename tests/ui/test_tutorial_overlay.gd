@@ -99,34 +99,7 @@ func test_finishing_training_moves_on_to_the_objective() -> void:
 	assert_true(_tutorial.is_done(Part.CONTROLS))
 	assert_eq(_overlay.phase, Phase.OBJECTIVE)
 	_overlay.refresh(0.0)
-	assert_true(_overlay.planet_marker.has_target)
 	assert_true(_overlay.cargo_arrow.visible)
-
-
-func test_the_planet_marker_marks_the_nearest_root_child() -> void:
-	_tutorial.finish(Part.CONTROLS)
-	_build()
-	_warp_in()
-	_overlay.refresh(0.0)
-	var systems := (_level.get_node("HierarchyStreamer") as HierarchyStreamer)
-	var positions := systems.renderer_for(PackedInt32Array()).child_positions(
-		systems.clock.time
-	)
-	var from := _player().global_position
-	var nearest := positions[0]
-	for centre in positions:
-		if from.distance_to(centre) < from.distance_to(nearest):
-			nearest = centre
-	assert_eq(_overlay.planet_marker.target, nearest)
-
-
-func test_the_planet_marker_hides_once_arrived() -> void:
-	_tutorial.finish(Part.CONTROLS)
-	_build()
-	_overlay.arrived_distance = 1.0e6
-	_warp_in()
-	_overlay.refresh(0.0)
-	assert_false(_overlay.planet_marker.has_target)
 
 
 func test_a_session_past_the_controls_starts_at_the_objective() -> void:
@@ -144,7 +117,6 @@ func test_the_first_pickup_ends_the_objective_after_a_while() -> void:
 	_player().cargo.add(0.5)
 	_overlay.refresh(0.0)
 	assert_ne(_prompt_text(), objective, "it praises the first pickup")
-	assert_false(_overlay.planet_marker.has_target)
 	assert_false(_overlay.cargo_arrow.visible)
 	_overlay.refresh(_overlay.objective_linger + 0.1)
 	assert_true(_tutorial.is_done(Part.OBJECTIVE))

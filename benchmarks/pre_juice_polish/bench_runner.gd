@@ -126,7 +126,6 @@ func _measure_flight() -> void:
 	for node: Node in [_grow, _tutorial, _warp_prompt, _streamer]:
 		node.set_process(false)
 		node.set_physics_process(false)
-	_tutorial.planet_marker.set_process(false)
 	for pulse in _pulses:
 		pulse.set_process(false)
 	var systems := _streamer.renderer_for(PackedInt32Array())
@@ -147,7 +146,6 @@ func _measure_flight() -> void:
 		start = Time.get_ticks_usec()
 		_grow.advance(FRAME)
 		_tutorial.refresh(FRAME)
-		_tutorial.planet_marker.place(_camera)
 		_warp_prompt.refresh()
 		for pulse in _pulses:
 			pulse.advance(FRAME)

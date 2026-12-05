@@ -180,9 +180,8 @@ below = NodePath("../FuelGauge/Panel")
 [node name="WarpPrompt" parent="." unique_id=1530000014 node_paths=PackedStringArray("warp_controller") instance=ExtResource("33_warp_prompt")]
 warp_controller = NodePath("../WarpController")
 
-[node name="TutorialOverlay" parent="." unique_id=1530000015 node_paths=PackedStringArray("player", "streamer", "lose_controller", "warp_controller", "warp_effect", "cargo_panel") instance=ExtResource("34_tutorial")]
+[node name="TutorialOverlay" parent="." unique_id=1530000015 node_paths=PackedStringArray("player", "lose_controller", "warp_controller", "warp_effect", "cargo_panel") instance=ExtResource("34_tutorial")]
 player = NodePath("../Player")
-streamer = NodePath("../HierarchyStreamer")
 lose_controller = NodePath("../LoseController")
 warp_controller = NodePath("../WarpController")
 warp_effect = NodePath("../WarpEffect")

@@ -166,7 +166,6 @@ retuned.
 | tutorial hold time, threshold | 0.7 s, 0.3 |
 | tutorial mouse distance | 600 px |
 | tutorial step gap, objective linger | 0.6 s, 3 s |
-| planet marker hides within | 150 of the surface |
 | prompt pulse | 1.4 Hz, bounce 8 px |
 | pause menu controller picture, label column, icon | 420 px, 220 px, 36 px |
 | pause menu keyboard picture, legend icon, key caption | 860 px, 36 px, 11 pt |
@@ -555,30 +554,11 @@ device tracking, and ring jitter is a general `Tier` rule.
 - `current_step()` is the step being taught, or null when not running.
 - Invariant: `0 ≤ progress ≤ 1`.
 
-### TargetMarker (`scripts/ui/target_marker.gd`)
-- A full-screen `Control` that marks a 3D point. Exports `colour`
-  (magenta), `margin` (≥ 0, 70 px), `diamond_size` (26), `arrow_size`
-  (26), `font_size` (16) and `pulse_hz` (1.4). `target`, `has_target` and
-  `text` (a caption, e.g. the distance) are set by its owner. It ignores
-  the mouse.
-- `place(camera)` (each frame, with the viewport's camera): without a
-  target or camera nothing is drawn. Otherwise, with the safe area being
-  the camera's viewport inset by `margin`:
-  - `on_screen` if the point is in front of the camera and projects
-    inside the safe area. Then `marker_position` is its projection and a
-    pulsing diamond with the caption below is drawn there.
-  - otherwise `pointing` is the direction from the screen centre to the
-    projection (reversed when the point is behind the camera, up if it's
-    dead centre), `marker_position` is where that ray leaves the safe
-    area, and an arrow pointing that way is drawn there with the caption
-    just inside it.
-
 ### TutorialOverlay (`scripts/ui/tutorial_overlay.gd`, `scenes/ui/tutorial_overlay.tscn`)
 - A CanvasLayer (layer 11) in the level, in the holo theme. It requires
-  `player`, `streamer`, `lose_controller` and `warp_controller`; the
-  `warp_effect` and `cargo_panel` are optional. Exports
-  `objective_linger` (≥ 0, 3 s), `arrived_distance` (≥ 0, 150) and
-  `every_run` (off; on resets the session's tutorial first). `tutorial`
+  `player`, `lose_controller` and `warp_controller`; the `warp_effect`
+  and `cargo_panel` are optional. Exports `objective_linger` (≥ 0, 3 s)
+  and `every_run` (off; on resets the session's tutorial first). `tutorial`
   defaults to `RunProgress.tutorial`. Its `FlightTraining` child holds the
   course: PITCH, YAW, ROLL, LOOK (mouse motion counts, `mouse_xy` on the
   keyboard) and BOOST.
@@ -590,15 +570,12 @@ device tracking, and ring jitter is a general `Tier` rule.
     completed step shows `NICE!`. When the training finishes, the
     controls are marked done and the objective starts.
   - `OBJECTIVE`: `// OBJECTIVE`, `MINE YOUR QUOTA`, `FLY INTO BODIES
-    SMALLER THAN YOU TO FILL YOUR TANKS`. While mining, the
-    `TargetMarker` marks the nearest root child (captioned `PLANET nm`,
-    the distance to its surface) unless the ship is within
-    `arrived_distance` of that surface, and an arrow points at the
-    `cargo_panel` (`YOUR QUOTA`). After the first pickup (cargo above 0):
-    `NICE! KEEP MINING` / `FILL EVERY TANK, THEN WARP OUT`, both markers
-    off, and after `objective_linger` the objective is marked done.
+    SMALLER THAN YOU TO FILL YOUR TANKS`. While mining, an arrow points
+    at the `cargo_panel` (`YOUR QUOTA`). After the first pickup (cargo
+    above 0): `NICE! KEEP MINING` / `FILL EVERY TANK, THEN WARP OUT`, the
+    arrow off, and after `objective_linger` the objective is marked done.
   - `NONE` or afterwards: `DONE`, nothing shown.
-- The panel and markers fade in while the phase is `CONTROLS` or
+- The panel and arrow fade in while the phase is `CONTROLS` or
   `OBJECTIVE` and the run isn't crashed or warping, and fade out
   otherwise. It ignores the mouse and pauses with the game.
 
@@ -775,6 +752,8 @@ The rewrite's steps, each with a **Done:** line. Ticked (✅) when done.
   on screen, or an arrow at the screen edge towards it.
 - **Done:** `tests/ui/test_target_marker.gd` checks on screen, off screen
   and behind the camera.
+- Removed later at the user's request, with the tutorial's planet
+  marker; the cargo arrow stays.
 
 ### 5.43 Tutorial overlay ✅
 - `TutorialOverlay` (`scenes/ui/tutorial_overlay.tscn`): training, then

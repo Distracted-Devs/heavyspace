@@ -13,7 +13,12 @@ config_version=5
 config/name="Heavy Space"
 run/main_scene="res://scenes/title/title_screen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/image="uid://ounalfi7ra2w"
+config/icon="uid://ounalfi7ra2w"
+
+[audio]
+
+buses/default_bus_layout="uid://dfwkitahj0i6c"
 
 [autoload]
 
