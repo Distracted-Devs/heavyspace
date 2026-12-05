@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://clo38feelccnp"]
 
-[ext_resource type="Script" path="res://scripts/ui/warp_prompt.gd" id="1_prompt"]
-[ext_resource type="Theme" path="res://resources/ui/holo_theme.tres" id="2_theme"]
-[ext_resource type="Script" path="res://scripts/ui/input_prompt.gd" id="3_input_prompt"]
-[ext_resource type="Script" path="res://scripts/effects/pulse_effect.gd" id="4_pulse"]
+[ext_resource type="Script" uid="uid://cwg8uyvsssmcm" path="res://scripts/ui/warp_prompt.gd" id="1_prompt"]
+[ext_resource type="Theme" uid="uid://bgei2k013omi7" path="res://resources/ui/holo_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://dd1sjh1gysy1l" path="res://scripts/ui/input_prompt.gd" id="3_input_prompt"]
+[ext_resource type="Script" uid="uid://cnxfod5337368" path="res://scripts/effects/pulse_effect.gd" id="4_pulse"]
 
-[node name="WarpPrompt" type="CanvasLayer"]
+[node name="WarpPrompt" type="CanvasLayer" unique_id=1645366560]
 layer = 12
 script = ExtResource("1_prompt")
 
-[node name="Stack" type="VBoxContainer" parent="."]
+[node name="Stack" type="VBoxContainer" parent="." unique_id=742809056]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,43 +19,45 @@ mouse_filter = 2
 theme = ExtResource("2_theme")
 alignment = 2
 
-[node name="Centre" type="CenterContainer" parent="Stack"]
+[node name="Centre" type="CenterContainer" parent="Stack" unique_id=607545756]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Stack/Centre"]
+[node name="Panel" type="PanelContainer" parent="Stack/Centre" unique_id=1356705427]
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"HoloCallout"
 
-[node name="Rows" type="VBoxContainer" parent="Stack/Centre/Panel"]
+[node name="Rows" type="VBoxContainer" parent="Stack/Centre/Panel" unique_id=1846454365]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Quota" type="Label" parent="Stack/Centre/Panel/Rows"]
+[node name="Quota" type="Label" parent="Stack/Centre/Panel/Rows" unique_id=115670122]
 layout_mode = 2
 theme_type_variation = &"HoloGold"
 theme_override_font_sizes/font_size = 14
 text = "QUOTA MET"
 horizontal_alignment = 1
 
-[node name="Warp" type="HBoxContainer" parent="Stack/Centre/Panel/Rows"]
+[node name="Warp" type="HBoxContainer" parent="Stack/Centre/Panel/Rows" unique_id=936492480]
 layout_mode = 2
 mouse_filter = 2
-alignment = 1
 theme_override_constants/separation = 8
+alignment = 1
 script = ExtResource("3_input_prompt")
 actions = Array[StringName]([&"warp_out"])
 text = "WARP OUT >>"
 icon_size = 40.0
 label_type = &"HoloMagentaPrompt"
 
-[node name="BottomMargin" type="Control" parent="Stack"]
+[node name="BottomMargin" type="Control" parent="Stack" unique_id=1394296861]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Pulse" type="Node" parent="." node_paths=PackedStringArray("target")]
+[node name="Pulse" type="Node" parent="." unique_id=1883033780 node_paths=PackedStringArray("target")]
 script = ExtResource("4_pulse")
 target = NodePath("../Stack/Centre/Panel")
+hz = 2.0
+brightness = 1.0

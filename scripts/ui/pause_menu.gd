@@ -126,9 +126,9 @@ func _on_device_changed(device: DeviceTracker.Device) -> void:
 
 func _name_device(device: DeviceTracker.Device) -> void:
 	header.text = (
-		"// CONTROLS : CONTROLLER"
+		"CONTROLS : CONTROLLER"
 		if device == DeviceTracker.Device.CONTROLLER
-		else "// CONTROLS : KEYBOARD & MOUSE"
+		else "CONTROLS : KEYBOARD & MOUSE"
 	)
 
 

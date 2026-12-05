@@ -179,7 +179,7 @@ Changes to existing APIs are recorded in the files that own them:
 
 ### FuelGauge (`scripts/ui/fuel_gauge.gd`, `scenes/ui/fuel_gauge.tscn`)
 - Ayla's holo thrust readout, top left: a `CanvasLayer` with a framed
-  panel holding a "// THRUST RESERVE" title, a segmented bar with
+  panel holding a "THRUST RESERVE" title, a segmented bar with
   scanlines, and a readout line. Sized from the screen height.
 - Exports: `fuel: FuelComponent` (Components); `bar_width_ratio` in
   [0.05, 0.5] (0.16), `bar_height_px ≥ 10` (14), `segments` in [2, 60]

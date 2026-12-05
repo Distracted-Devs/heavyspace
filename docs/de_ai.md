@@ -13,17 +13,17 @@ input icons.
   `resources/shaders/arcade_scanlines.gdshader`)
 
 ## Menus and screens
-- [ ] **Title screen**: logo (`resources/ui/title_logo.png`), layout and
+- [x] **Title screen**: logo (`resources/ui/title_logo.png`), layout and
   framing, title menu (`scenes/ui/title_menu.tscn`)
-- [ ] **Pause menu** (`scenes/ui/pause_menu.tscn`) and the options list
+- [x] **Pause menu** (`scenes/ui/pause_menu.tscn`) and the options list
   (`scenes/ui/options_list.tscn`)
-- [ ] **Controls view**: keyboard and controller diagrams
+- [x] **Controls view**: keyboard and controller diagrams
   (`resources/input_textures/*.svg`) and where their labels sit
-- [ ] **Lose screen** (`scenes/ui/lose_overlay.tscn`)
-- [ ] **Shop / skill tree**: overlay, skill node tiles, how the tree is
+- [x] **Lose screen** (`scenes/ui/lose_overlay.tscn`)
+- [x] **Shop / skill tree**: overlay, skill node tiles, how the tree is
   drawn, and the shop guide (buy tag, buy hint, warp arrow)
-- [ ] **Tutorial overlay** (`scenes/ui/tutorial_overlay.tscn`)
-- [ ] **Warp prompt** (`scenes/ui/warp_prompt.tscn`)
+- [x] **Tutorial overlay** (`scenes/ui/tutorial_overlay.tscn`)
+- [x] **Warp prompt** (`scenes/ui/warp_prompt.tscn`)
 
 ## HUD
 - [ ] **Fuel gauge**, including the "LOW FUEL" flash

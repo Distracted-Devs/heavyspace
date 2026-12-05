@@ -117,7 +117,7 @@ func refresh(delta: float) -> void:
 
 func _on_step_started(index: int) -> void:
 	var step := training.steps[index]
-	header.text = "// FLIGHT TRAINING %d/%d" % [
+	header.text = "FLIGHT TRAINING %d/%d" % [
 		index + 1,
 		training.steps.size(),
 	]
@@ -141,7 +141,7 @@ func _start_objective() -> void:
 	phase = Phase.OBJECTIVE
 	_mining = true
 	_linger = -1.0
-	header.text = "// OBJECTIVE"
+	header.text = "OBJECTIVE"
 	prompt.keyboard_fallback = ""
 	prompt.actions = []
 	prompt.text = "MINE YOUR QUOTA"
